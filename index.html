@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:description" content="Explore ERP and API integrations, enterprise payments and digital signing through three delivery case studies, ten browser demos and a vendor onboarding simulator.">
 <meta property="og:url" content="https://ofermanom-hub.github.io/enterprise-implementations/">
-<meta property="og:image" content="https://ofermanom-hub.github.io/enterprise-implementations/social.png">
+<meta property="og:image" content="https://ofermanom-hub.github.io/enterprise-implementations/portfolio-edition.png">
 <meta property="og:image:alt" content="Ofer Sadeh Man. Enterprise integrations and implementation case studies.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ofer Sadeh Man", "url": "https://ofermanom-hub.github.io/enterprise-implementations/", "image": "https://ofermanom-hub.github.io/enterprise-implementations/photo.jpg", "sameAs": ["https://www.linkedin.com/in/ofer-sadeh-man/", "https://github.com/ofermanom-hub"], "knowsAbout": ["Enterprise SaaS implementation", "ERP integration", "Customer onboarding", "REST APIs", "Payment automation"]}</script>
@@ -276,56 +276,114 @@ section *{min-width:0}section{overflow-wrap:anywhere}.demo-card{overflow:hidden}
 .stat-lbl{color:#c2d5df}#brand{color:#10374a;font-size:17px;font-weight:750;white-space:nowrap;letter-spacing:-.6px}#brand b{color:#0b7962}.nav-links a{padding:6px 8px}.profile-ring img{object-position:center 43%}.bench input{font-size:12px}.paths strong{letter-spacing:-.4px}
 @media(max-width:740px){.hero-badge{font-size:11px}.hero-name{font-size:32px}.hero-btns a{flex:1;text-align:center}.nav-cta{display:none}}
 [id^=demo-]{scroll-margin-top:18px}.code-hdr{flex-wrap:wrap;gap:10px}.code-fname{overflow-wrap:anywhere}.bench input{max-width:100%}.bench label{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+</style><style>:root{--paper:#fff9ee;--ink:#12110f;--accent:#ff580f;--text:var(--ink);--muted:#514d47;--bg:var(--paper);--white:var(--paper);--border:#b8b0a3;--teal:var(--ink);--teal-d:#883400;--teal-l:#ffe1c9;--navy:#161513;--navy-m:#242321;--navy-l:#32302d;--r:0;--r-sm:0;--shadow:none;--shadow-lg:none;--mono:'Courier New',monospace}
+body,#main-nav,#hero,#projects,#simulator,#education{background:var(--paper);color:var(--ink)}
+body{font:16px/1.48 Arial,Helvetica,sans-serif}
+.container,.nav-inner{max-width:1380px;padding:0 clamp(18px,5vw,68px)}
+#main-nav{border-color:var(--ink);z-index:1500}
+#brand{display:flex;align-items:center;gap:14px;color:var(--ink);font-size:clamp(17px,2vw,26px);letter-spacing:-.06em;font-weight:800}
+.nav-links{gap:16px}.nav-links a{color:var(--ink);font:600 16px Arial;border-radius:0;padding:12px 4px}
+.nav-links a:hover,.nav-links a.active{background:transparent;box-shadow:inset 0 -4px var(--accent)}
+#hero{padding:clamp(28px,3vw,54px) 0}
+.cover{display:grid;grid-template-columns:47% 53%;align-items:center}
+.cover img,.mini{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+figcaption,.sec-label,small{font:600 clamp(12px,1vw,15px)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+figcaption{padding-left:9%}.sec-label{margin-bottom:1.5em}
+.sec-label:before{content:'';display:inline-block;width:.85em;height:.85em;background:var(--accent);margin-right:.8em}
+h1,.cover h3{font:800 clamp(40px,4.95vw,69px)/.99 Arial;letter-spacing:-.066em}
+h1 span,h3 span{color:var(--accent)}
+.lead{max-width:23em;font-size:clamp(19px,2vw,28px);line-height:1.22;letter-spacing:-.03em;margin:1em 0}
+.actions,.directory{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.actions a,.directory a,article a{font:600 16px var(--mono);padding:12px 0;text-decoration:underline;text-underline-offset:5px}
+.actions .launch{padding:15px 20px;font:700 clamp(17px,1.55vw,22px) Arial;letter-spacing:-.035em;background:var(--accent);text-decoration:none}
+.launch:hover,.work summary:hover{background:#ffdfbe}
+.facts{font:600 clamp(12px,1.23vw,17px) var(--mono);margin-top:2em}.facts i{margin:0 .46em;font-style:normal}
+#projects{padding:0 0 38px}.workTitle,.work summary,.line{border-top:1px solid;align-items:center;padding:12px 0}
+.workTitle{display:flex;justify-content:space-between;border-width:2px}
+h2{font:800 clamp(33px,3.6vw,54px)/1.06 Arial;letter-spacing:-.055em}.workTitle h2{margin:0}
+.work summary{display:grid;grid-template-columns:7% 29% 1fr auto;cursor:pointer;list-style:none;font:clamp(15px,1.5vw,21px) var(--mono)}
+.work summary::-webkit-details-marker{display:none}
+.work b{font:700 clamp(22px,2vw,32px) Arial;letter-spacing:-.045em}
+.work summary:after{content:'↗';font:26px Arial}.work[open] summary:after{content:'−'}
+.work[open] summary{background:var(--ink);color:var(--paper);padding-inline:14px}
+.line{display:grid;grid-template-columns:30% 1fr;gap:12px;padding:20px 12px;font:17px/1.5 var(--mono)}
+.line:last-of-type{background:var(--accent)}article a{display:inline-block;margin:10px}
+article .cover{padding:28px 0}
+.directory{border-top:1px solid;padding-top:12px}.directory small{margin-right:auto}
+section{padding:50px 0}#simulator{border-block:2px solid}.mini{float:right;width:22%;max-width:245px}
+.bench{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:12px 20px;padding:0;background:none;clear:both}
+.bench>*{grid-column:1/-1;min-width:0}.bench .scroll{grid-column:1;grid-row:4;margin:0}
+.bench details{grid-column:2;grid-row:4;border-left:1px solid;padding-left:16px}
+.bench .sub,#notice{margin:2px 0;color:var(--muted)}
+.bench pre{background:none;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);padding:0;font:14px/1.6 var(--mono)}
+.bench button,.bench select,.bench label,#metrics div{background:transparent;color:var(--ink);font:600 15px var(--mono);border-radius:0;min-height:44px}
+.bench button{text-decoration:underline;text-underline-offset:4px}
+#send:enabled,#retry:enabled,.bench button:hover:enabled{background:var(--accent);color:var(--ink)}
+#send:disabled{background:none;color:#444}
+#metrics{border-block:1.5px solid;gap:0}#metrics div{font-size:18px}
+.scroll table{font:15px var(--mono)}.scroll td,.scroll th{padding:3px 5px;border-color:var(--border)}
+.chosen{background:#ffdfbe}
+.tag,.chip,.tl-period,.d-btn,.d-input,.d-inp,.d-out,.copy-btn,.live-badge,.ai-tag,.persona-card,.award-card,.lang-badge,.edu-card,.contact-card{border-radius:0}
+.tl-card,.skill-group,.edu-card,.persona-card,.award-card{border:0;border-top:1px solid var(--ink);background:none}
+#demos .sec-label,#contact .sec-label,.live-badge,.c-val a{color:#ffa774}
+.d-btn:not(.d-btn-sec),.code-tab.active,.copy-btn{background:var(--accent);color:var(--ink)}
+.d-btn:hover,.copy-btn:hover{color:white}.d-out.ph{color:#aba69f}
+.c-icon,.persona-icon,.award-icon,.skill-icon{display:none}
+@media(max-width:1020px){.nav-links{gap:0;background:var(--paper);border-bottom:1px solid}.nav-links a{min-height:44px}.bench{display:block}.bench details{border:none;padding:0}.bench>*{margin-block:15px!important}.actions{gap:6px 14px}.actions a{font-size:15px}}
+@media(max-width:800px){
+.cover{display:block}#brand svg{width:54px}#brand{gap:10px;font-size:20px}.nav-burger{min-width:44px;min-height:44px}
+h1,.cover h3{font-size:clamp(32px,10.4vw,62px)}.lead{font-size:clamp(18px,4.9vw,23px)}
+.actions .launch{font-size:17px}.facts{font-size:clamp(11px,3.2vw,16px);margin-top:16px}.facts i{margin:0}
+figure{max-width:490px;margin:16px auto 0}figcaption{display:none}#hero{padding-bottom:12px}
+.work summary{grid-template-columns:1fr auto;gap:4px;font-size:14px}
+.work summary small,.workTitle small{display:none}.work summary span{grid-column:1}.work summary:after{grid-column:2;grid-row:1/3}.line{display:block;font-size:15px}.line b{display:block;margin-bottom:8px}
+.directory{gap:4px 16px}.directory small{width:100%}.directory a{font-size:14px}
+.mini{display:none}.tools{gap:8px}.bench label{flex-wrap:wrap;max-width:100%}
+#metrics div{flex:1 0 50%;font-size:16px}.scroll thead{display:none}.scroll tr{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;border-bottom:1px solid;padding:6px 0}
+.scroll td{border:none;white-space:normal;overflow-wrap:anywhere;font-size:13px;max-width:none}
+.scroll td:nth-child(4){grid-row:2;grid-column:1/3}.scroll td:nth-child(5){grid-row:2;grid-column:3/5}.scroll td:nth-child(5):before{content:'Attempts: '}
+.scroll td button{padding:6px}.scroll table,.scroll tbody{display:block}
+input,select,textarea,.d-input,.d-inp{font-size:16px!important}.d-btn,.code-tab,.copy-btn{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+#hero::before{display:none}
+.work:not([open]) summary:after{content:'→';transform:rotate(-45deg);color:#c24000}
+#nav-burger{font-size:0}#nav-burger:before{content:'';display:block;width:22px;height:10px;border-block:3px solid}
+@media(max-width:360px){#brand{font-size:17px}.nav-inner{gap:4px}.facts{letter-spacing:-.3px}}
+.bench label:has(#upload){position:relative;text-decoration:underline;text-underline-offset:4px}
+.bench label:focus-within{outline:2px solid}
+.bench #upload{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+@media(max-width:800px){#simulator{padding:24px 0}.bench .tools:first-child{display:grid;grid-template-columns:1fr 1fr;gap:2px}.bench .tools:first-child>*{justify-content:center;text-align:center;font-size:14px;padding:3px}.bench label:has(#erp){grid-column:1/-1;grid-row:2}.bench #template{grid-row:3;grid-column:1/-1}.bench>*{margin-block:6px!important}.bench .sub{font-size:13px}}
 </style></head>
 <body>
 
-<nav id="main-nav">
-  <div class="nav-inner"><a id="brand" href="#hero">Ofer <b>Sadeh Man</b></a>
-    <div class="nav-links" id="nav-links">
-      <a href="#simulator">Vendor lab</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#demos" class="hl">&#9889; Live Demos</a>
-      <a href="#code">Code</a>
-      <a href="#ai-agents">AI Agents</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <button class="nav-burger" id="nav-burger" onclick="toggleNav()" aria-label="Menu">&#9776;</button>
-    <a href="mailto:ofer.man.om@gmail.com" class="nav-cta">Email me</a>
-  </div>
-</nav>
-
-<section id="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-badge">Open to enterprise SaaS implementation, customer success and technical account roles · Remote EMEA/US</div>
-        <h1 class="hero-name"><em>Ofer</em> Sadeh Man</h1>
-        <p class="hero-sub">Senior Implementation Manager | Customer Success Manager &amp; Technical Account Manager | Forward Deployed Engineer</p>
-        <p class="hero-tagline">I help finance and engineering teams launch payment and digital signing systems. I map ERP data, test approval rules and resolve identity issues before go-live. 100+ accounts, up to 20 implementations in parallel, $1M+ projects, 98 CSAT, mentor to 10+ new hires. Also Solutions Consultant for ERP/API integrations and AP automation.</p>
-<div class="hero-btns"><a href="#simulator" class="btn-p">Try the vendor lab →</a><a class="btn-o" href="mailto:ofer.man.om@gmail.com">Email Ofer</a></div></div>
-      <div class="hero-right">
-        <div class="profile-ring">
-          <div class="profile-inner" id="profile-photo">
-            <img src="photo.jpg" alt="Ofer Sadeh Man">
-          </div>
-        </div>
-        <div class="stat-grid">
-          <div class="stat-card"><span class="stat-num">17</span><span class="stat-lbl">Years experience</span></div>
-          <div class="stat-card"><span class="stat-num">&gt;$1M</span><span class="stat-lbl">Projects led</span></div>
-          <div class="stat-card"><span class="stat-num">98</span><span class="stat-lbl">Top team CSAT</span></div>
-          <div class="stat-card"><span class="stat-num">100+</span><span class="stat-lbl">Accounts</span></div>
-        </div>
-      </div>
-    </div>
-  <div class="paths">
-<a href="#experience"><small>01 / EXPERIENCE</small><strong>Review my background ↗</strong><span>Tipalti, DocuSign and ClickSoftware</span></a>
-<a href="#demos"><small>02 / ENGINEERING</small><strong>Try ten browser demos ↗</strong><span>Identity, data validation and routing</span></a>
-<a href="#projects"><small>03 / RESULTS</small><strong>Explore three rollouts ↗</strong><span>Payments, digital signing and field service</span></a>
-</div></div></section>
-<section id="about">
+<nav id="main-nav"><div class="nav-inner">
+<a id="brand" href="#hero"><svg aria-hidden="true" width="76" height="25" viewBox="0 0 96 30" fill="none" stroke="currentColor" stroke-width="6"><path d="M3 9L9 3H21L27 9V21L21 27H9L3 21Z M58 3H39L34 8V11L38 15H53L57 19V22L52 27H32 M65 30V5L79 19L93 5V30"/></svg>Ofer Sadeh Man</a>
+<div class="nav-links" id="nav-links"><a href="#projects">Work</a><a href="#simulator">Vendor lab</a><a href="#demos">Demos</a><a href="#experience">Experience</a><a href="#contact">Contact →</a></div>
+<button class="nav-burger" id="nav-burger" onclick="toggleNav()" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">☰</button></div></nav>
+<section id="hero"><div class="container cover">
+<div><p class="sec-label">Senior Implementation Manager</p>
+<h1>I get enterprise<br>systems live<span>.</span></h1>
+<p class="lead">I work with finance and engineering teams to launch payment and digital signing systems.</p>
+<div class="actions"><a class="launch" href="#simulator">Try the vendor lab →</a><a href="#projects">View projects ↓</a></div>
+<p class="facts">17 years <i>/</i> 100+ accounts <i>/</i> $1M+ projects</p></div>
+<figure><img src="vendor-machine.webp" alt="A sorting machine routes vendor records to acceptance or review" width="1500" height="1000" fetchpriority="high"><figcaption>Fig. 01 &nbsp; / &nbsp; Vendor onboarding</figcaption></figure></div></section>
+<section id="projects"><div class="container"><div class="workTitle"><h2>Selected work</h2><small>03 PROJECTS</small></div><details class="work" name="work" id="work0"><summary><small>01</small><b>Tipalti</b><span>Payments across 12 countries</span></summary><article><div class="cover"><h3>Payments across 12 countries<span>.</span></h3><figure><img src="routing-machine.webp" width="1500" height="1000" loading="lazy" alt="Routing payments through parallel approval paths"><figcaption>Fig. 02 &nbsp; / &nbsp; Approval routing</figcaption></figure></div><div class="line"><b>Challenge</b><p>Multi-entity payment workflows spanning 12 countries, requiring ERP integration, currency compliance, and custom approval routing.</p></div><div class="line"><b>My approach</b><p>Designed REST API integration with SAP; built a bespoke onboarding playbook; coordinated R&amp;D for edge-case handling and compliance mapping.</p></div><div class="line"><b>Outcome</b><p>On-time go-live &middot; Customer expanded to additional Tipalti modules within 6 months &middot; Escalation-free delivery</p></div><a href="#work1">Next project →</a></article></details><details class="work" name="work" id="work1"><summary><small>02</small><b>DocuSign</b><span>Digital signing in regulated industries</span></summary><article><div class="line"><b>Challenge</b><p>Replace wet signatures across regulated clinical workflows at a global bio-pharma — full FDA and 21 CFR Part 11 compliance required.</p></div><div class="line"><b>My approach</b><p>Architected SAML SSO + JWT-authenticated DocuSign integration; led UAT across 5 departments; designed audit-trail and re-authentication flows.</p></div><div class="line"><b>Outcome</b><p>Top-rated CSAT &middot; Adopted internally as reference implementation for regulated-industry rollouts</p></div><a href="#work2">Next project →</a></article></details><details class="work" name="work" id="work2"><summary><small>03</small><b>ClickSoftware</b><span>Field service deployment</span></summary><article><div class="line"><b>Challenge</b><p>Deploy enterprise field service management across 1,000+ mobile workers for a national utility — tight regulatory timeline, legacy systems.</p></div><div class="line"><b>My approach</b><p>Led full delivery lifecycle: solution design workshops, mobile integration, R&amp;D coordination, UAT management, and phased go-live.</p></div><div class="line"><b>Outcome</b><p>Delivered on schedule &middot; Became a reference account &middot; Escalation-free post go-live support period</p></div><a href="#work0">Next project →</a></article></details><div class="directory"><small>Client names withheld under NDA</small><a href="#skills">Skills</a><a href="#code">Code samples</a><a href="#ai-agents">Decision examples</a><a href="#education">Education</a></div></div></section><section id="simulator">
+<div class="container">
+<img class="mini" src="vendor-machine.webp" loading="lazy" alt=""><p class="sec-label">Interactive case study &nbsp; / &nbsp; Finance operations</p>
+<h2>Vendor onboarding lab</h2>
+<p>Can every vendor in the file go live? Check the sample, inspect a mapped record and send the eligible rows. One simulated service outage lets you practice recovery without sending successful rows twice.</p>
+<div class="bench">
+<div class="tools"><button id="sample">Load sample</button><label>Import CSV <input type="file" accept=".csv" id="upload"></label>
+<label>Target <select id="erp"><option>NetSuite</option><option>QuickBooks</option><option>Sage</option></select></label>
+<button id="template">Sample CSV ↓</button></div>
+<p class="sub">Fictional data only. Use VendorID, Name, Country and IBAN. This exercise uses simplified ERP fields and a local mock API. No vendor data leaves this page.</p>
+<div id="metrics"></div>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Vendor</th><th>ISO</th><th>Result</th><th>Attempts</th><th>Inspect</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="tools"><button id="send">Submit ready rows</button><button id="retry">Retry failed rows</button><button id="report">Reconciliation CSV ↓</button></div>
+<p id="notice" role="status"></p>
+<details open><summary>Mapped record &amp; response</summary><pre id="payload"></pre></details>
+</div></div></section><section id="about">
   <div class="container">
     <p class="sec-label">About me</p>
     <h2>Working across finance and engineering</h2>
@@ -414,77 +472,7 @@ section *{min-width:0}section{overflow-wrap:anywhere}.demo-card{overflow:hidden}
   </div>
 </section>
 
-<section id="projects">
-  <div class="container">
-    <p class="sec-label">Project highlights</p>
-    <h2>Implementations that shipped</h2>
-    <p class="projects-intro">A sample of the enterprise implementations I've led — from first call to go-live. Each involved cross-functional coordination across Product, R&amp;D, QA, and Customer teams.</p>
-    <p class="projects-nda">&#128274; Client names anonymised per NDA. Outcomes based on documented delivery results.</p>
-    <div class="case-grid">
 
-      <div class="case-card">
-        <div class="case-top" style="background:var(--teal)"></div>
-        <div class="case-body">
-          <div class="case-co">Tipalti &middot; Fintech</div>
-          <div class="case-title">Global Payment Automation for a Multi-Entity Enterprise</div>
-          <div class="case-block">
-            <div class="case-block-label" style="color:var(--coral)">Challenge</div>
-            <div class="case-block-text">Multi-entity payment workflows spanning 12 countries, requiring ERP integration, currency compliance, and custom approval routing.</div>
-          </div>
-          <div class="case-block">
-            <div class="case-block-label" style="color:var(--blue)">Solution</div>
-            <div class="case-block-text">Designed REST API integration with SAP; built a bespoke onboarding playbook; coordinated R&amp;D for edge-case handling and compliance mapping.</div>
-          </div>
-          <div class="case-block case-impact">
-            <div class="case-block-label">Impact</div>
-            <div class="case-block-text">On-time go-live &middot; Customer expanded to additional Tipalti modules within 6 months &middot; Escalation-free delivery</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="case-card">
-        <div class="case-top" style="background:var(--blue)"></div>
-        <div class="case-body">
-          <div class="case-co">DocuSign &middot; Bio-Pharma</div>
-          <div class="case-title">Regulated eSign Rollout for an S&amp;P 500 Bio-Pharma</div>
-          <div class="case-block">
-            <div class="case-block-label" style="color:var(--coral)">Challenge</div>
-            <div class="case-block-text">Replace wet signatures across regulated clinical workflows at a global bio-pharma — full FDA and 21 CFR Part 11 compliance required.</div>
-          </div>
-          <div class="case-block">
-            <div class="case-block-label" style="color:var(--blue)">Solution</div>
-            <div class="case-block-text">Architected SAML SSO + JWT-authenticated DocuSign integration; led UAT across 5 departments; designed audit-trail and re-authentication flows.</div>
-          </div>
-          <div class="case-block case-impact">
-            <div class="case-block-label">Impact</div>
-            <div class="case-block-text">Top-rated CSAT &middot; Adopted internally as reference implementation for regulated-industry rollouts</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="case-card">
-        <div class="case-top" style="background:var(--amber)"></div>
-        <div class="case-body">
-          <div class="case-co">ClickSoftware &middot; Utilities / Salesforce</div>
-          <div class="case-title">Field Service Transformation for a National Utility</div>
-          <div class="case-block">
-            <div class="case-block-label" style="color:var(--coral)">Challenge</div>
-            <div class="case-block-text">Deploy enterprise field service management across 1,000+ mobile workers for a national utility — tight regulatory timeline, legacy systems.</div>
-          </div>
-          <div class="case-block">
-            <div class="case-block-label" style="color:var(--blue)">Solution</div>
-            <div class="case-block-text">Led full delivery lifecycle: solution design workshops, mobile integration, R&amp;D coordination, UAT management, and phased go-live.</div>
-          </div>
-          <div class="case-block case-impact">
-            <div class="case-block-label">Impact</div>
-            <div class="case-block-text">Delivered on schedule &middot; Became a reference account &middot; Escalation-free post go-live support period</div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
 
 <section id="skills">
   <div class="container">
@@ -499,22 +487,7 @@ section *{min-width:0}section{overflow-wrap:anywhere}.demo-card{overflow:hidden}
   </div>
 </section>
 
-<section id="simulator">
-<div class="container">
-<p class="sec-label">Interactive case study &nbsp; / &nbsp; Finance operations</p>
-<h2>Vendor onboarding lab</h2>
-<p>Can every vendor in the file go live? Check the sample, inspect a mapped record and send the eligible rows. One simulated service outage lets you practice recovery without sending successful rows twice.</p>
-<div class="bench">
-<div class="tools"><button id="sample">Load sample</button><label>Import CSV <input type="file" accept=".csv" id="upload"></label>
-<label>Target <select id="erp"><option>NetSuite</option><option>QuickBooks</option><option>Sage</option></select></label>
-<button id="template">Sample CSV ↓</button></div>
-<p class="sub">Fictional data only. Use VendorID, Name, Country and IBAN. This exercise uses simplified ERP fields and a local mock API. No vendor data leaves this page.</p>
-<div id="metrics"></div>
-<div class="scroll"><table><thead><tr><th>ID</th><th>Vendor</th><th>ISO</th><th>Result</th><th>Attempts</th><th>Inspect</th></tr></thead><tbody id="rows"></tbody></table></div>
-<div class="tools"><button id="send">Submit ready rows</button><button id="retry">Retry failed rows</button><button id="report">Reconciliation CSV ↓</button></div>
-<p id="notice" role="status"></p>
-<details open><summary>Mapped record &amp; response</summary><pre id="payload"></pre></details>
-</div></div></section>
+
 <section id="demos">
   <div class="container">
     <p class="sec-label">Interactive coding demos</p>
@@ -1971,6 +1944,7 @@ V106,Arc Supplies,ZZ,`;
  const map={NetSuite:['externalId','companyName','country'],QuickBooks:['VendorCode','DisplayName','CountryCode'],Sage:['reference','name','country_id']};
  function inspect(i){
   selected=i;const v=items[i];
+  Array.from($('rows').rows).forEach((r,j)=>r.classList.toggle('chosen',j===i));
   $('payload').textContent=v?JSON.stringify({target:$('erp').value,fields:Object.fromEntries(map[$('erp').value].map((k,j)=>[k,[v.id,v.name,v.iso][j]])),ibanSuffix:v.iban.slice(-4),result:v.reason||v.state},null,2):'No record selected'
  }
  function render(msg){
@@ -1983,7 +1957,7 @@ V106,Arc Supplies,ZZ,`;
   $('report').disabled=!items.length;
   items.forEach((v,i)=>{
    const r=$('rows').insertRow();for(const s of [v.id,v.name,v.iso||'—',v.reason||v.state,v.tries])r.insertCell().textContent=s;
-   const b=document.createElement('button');b.textContent='View';b.onclick=()=>inspect(i);r.insertCell().append(b)
+   const b=document.createElement('button');b.textContent='View';b.setAttribute('aria-label','View row '+(i+1));b.onclick=()=>{inspect(i);$('payload').parentElement.open=true;if(innerWidth<800)$('payload').scrollIntoView({block:'nearest'})};r.insertCell().append(b)
   }); inspect(selected)
  }
  function load(s){
@@ -2016,5 +1990,12 @@ V106,Arc Supplies,ZZ,`;
  $('erp').onchange=()=>{for(const v of items)if(v.state!=='Review'){v.tries=0;v.state='Ready';v.reason=''}outage=true;render('New mock target selected. Previous submission results cleared.')};
  $('send').onclick=()=>submit('Ready');$('retry').onclick=()=>submit('Retry');load(sample)
 })();
+</script><script>
+const menuPanel=document.getElementById('nav-links'),burger=document.getElementById('nav-burger');
+new MutationObserver(()=>burger.setAttribute('aria-expanded',String(menuPanel.classList.contains('open')))).observe(menuPanel,{attributes:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuPanel.classList.contains('open')){toggleNav();burger.focus()}});
+function showProject(){const el=document.getElementById(location.hash.slice(1));if(el?.matches('.work')){el.open=true;el.scrollIntoView()}}
+window.addEventListener('hashchange',showProject);showProject();
+document.querySelectorAll('.work a').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.hash)showProject()}));
 </script></body>
 </html>
