@@ -93,7 +93,7 @@ footer#contact p,footer#contact a{color:var(--paper);font-size:16px}
 .lab .json-tab.active,.lab .d-fk,.lab .json-body .jk{color:#ffaf78;background:none}
 .lab .json-tab.active{box-shadow:inset 0 -2px var(--accent)}
 .lab .json-body,.lab .d-field,.lab .d-expiry{font-size:14px}
-.lab .d-btn:not(.d-btn-sec):hover{background:#ff944c}
+.lab .d-btn:not(.d-btn-sec):hover{background:#ff944c;color:var(--ink)}
 .lab .d-btn-sec:hover{background:#47423b}
 .lab .code-box{border-radius:0}
 .lab .try-btn{background:#ffe2ca}
@@ -107,4 +107,18 @@ footer#contact p,footer#contact a{color:var(--paper);font-size:16px}
  .lab .d-row{display:flex;flex-direction:column}
  .lab .d-row>*{width:100%;flex:auto}
  .lab .code-box pre{padding:12px}
+}
+
+/* Keep text legible on the dark lab surfaces and orange controls. */
+#agent .aiBar button:hover{color:#151411}
+#agent #aiData pre{color:#fff9ee}
+#agent select{color-scheme:dark}
+#agent .aiLine div{background:#ffac75}
+#demo-routing #tt-stats + div span[style*="#ef4444"]{color:#ff8580!important}
+.lab .code-tab.active{transition:none}
+#agent :focus-visible,.lab #demos :focus-visible,.lab #code :focus-visible{outline:3px solid #ffbc8e;outline-offset:3px}
+@media(min-width:931px){
+ #agent #aiNotes>div:nth-child(4){border-left:0}
+ #agent #aiNotes>div:nth-child(n+4){border-top:1px solid #57524c}
+ #agent #aiNotes>div:last-child{grid-column:span 2}
 }
