@@ -300,6 +300,15 @@ section *{min-width:0}section{overflow-wrap:anywhere}.demo-card{overflow:hidden}
 .stat-lbl{color:#c2d5df}#brand{color:#10374a;font-size:17px;font-weight:750;white-space:nowrap;letter-spacing:-.6px}#brand b{color:#0b7962}.nav-links a{padding:6px 8px}.profile-ring img{object-position:center 43%}.bench input{font-size:12px}.paths strong{letter-spacing:-.4px}
 @media(max-width:740px){.hero-badge{font-size:11px}.hero-name{font-size:32px}.hero-btns a{flex:1;text-align:center}.nav-cta{display:none}}
 [id^=demo-]{scroll-margin-top:18px}.code-hdr{flex-wrap:wrap;gap:10px}.code-fname{overflow-wrap:anywhere}.bench input{max-width:100%}.bench label{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+</style><style>
+/* Editorial v2 — high contrast */
+#hero{background:#FAF6EF!important;color:#211A14!important}
+.hero-name{color:#211A14!important}.hero-name em{color:#9A3B12!important}
+.hero-sub{color:#211A14!important}.hero-tagline{color:#4A3F33!important}
+.hero-badge{color:#7C2D0E!important;border-color:#7C2D0E!important;background:#FFFDF8!important}
+.stat-num{color:#7C2D0E!important}.stat-lbl{color:#4A3F33!important}
+.btn-o{color:#211A14!important;border-color:#211A14!important;background:transparent!important}
+nav .nav-logo,nav a{color:#211A14}
 </style></head>
 <body>
 
@@ -337,7 +346,7 @@ section *{min-width:0}section{overflow-wrap:anywhere}.demo-card{overflow:hidden}
           </div>
         </div>
         <div class="stat-grid">
-          <div class="stat-card"><span class="stat-num">15+</span><span class="stat-lbl">Years experience</span></div>
+          <div class="stat-card"><span class="stat-num">17</span><span class="stat-lbl">Years experience</span></div>
           <div class="stat-card"><span class="stat-num">&gt;$1M</span><span class="stat-lbl">Projects led</span></div>
           <div class="stat-card"><span class="stat-num">98</span><span class="stat-lbl">Top team CSAT</span></div>
           <div class="stat-card"><span class="stat-num">100+</span><span class="stat-lbl">Accounts</span></div>
@@ -1898,7 +1907,7 @@ function ttRefreshGIS(){
   if(!ttCurrentRing) return;
   var inside=ttData.filter(function(r){return ttPtInPoly(r.oLat,r.oLng,ttCurrentRing);});
   if(!inside.length){ttHint("No route origins inside this area. Draw a larger area.");return;}
-  var pct=0.15+Math.random()*0.45;
+  var pct=0.17Math.random()*0.45;
   var subsetSize=Math.max(1,Math.min(inside.length,Math.round(inside.length*pct)));
   var shuffled=inside.slice().sort(function(){return Math.random()-0.5;});
   var selectedIds=new Set(shuffled.slice(0,subsetSize).map(function(r){return r.id;}));
