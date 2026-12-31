@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore ten hands-on integration tools for vendor onboarding, authentication, data exchange and field service, with five code examples.">
+<link rel="canonical" href="https://ofermanom-hub.github.io/enterprise-implementations/lab.html">
+<meta property="og:title" content="Integration Lab | Ofer Sadeh Man">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Explore ERP and API integrations, enterprise payments and digital signing through three delivery case studies, ten browser demos and a vendor onboarding simulator.">
+<meta property="og:url" content="https://ofermanom-hub.github.io/enterprise-implementations/lab.html">
+<meta property="og:image" content="https://ofermanom-hub.github.io/enterprise-implementations/portfolio-edition.png">
+<meta property="og:image:alt" content="Ofer Sadeh Man. Enterprise integrations and implementation case studies.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ofer Sadeh Man", "url": "https://ofermanom-hub.github.io/enterprise-implementations/", "image": "https://ofermanom-hub.github.io/enterprise-implementations/photo.jpg", "sameAs": ["https://www.linkedin.com/in/ofer-sadeh-man/", "https://github.com/ofermanom-hub"], "knowsAbout": ["Enterprise SaaS implementation", "ERP integration", "Customer onboarding", "REST APIs", "Payment automation"]}</script>
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Integration Lab | Ofer Sadeh Man</title>
+<link rel="stylesheet" href="lib/leaflet.css"><link rel="stylesheet" href="lib/leaflet.draw.css">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Sora',sans-serif;font-size:15px;line-height:1.6;color:#1a1f2e;background:#f8fafb}
+    :root{
+      --teal:#0F6E56;--teal-d:#0a5442;--teal-l:#E1F5EE;
+      --blue:#185FA5;--blue-l:#E6F1FB;
+      --navy:#0d1b2a;--navy-m:#1a2d42;--navy-l:#243548;
+      --bg:#f8fafb;--white:#ffffff;--border:#e2e8f0;
+      --text:#1a1f2e;--muted:#64748b;
+      --amber:#854F0B;--amber-l:#FAEEDA;
+      --purple:#534AB7;--purple-l:#EEEDFE;
+      --green:#3B6D11;--green-l:#EAF3DE;
+      --coral:#993C1D;--coral-l:#FAECE7;
+      --r:14px;--r-sm:8px;
+      --shadow:0 2px 12px rgba(0,0,0,.07);
+      --shadow-lg:0 8px 32px rgba(0,0,0,.12);
+      --mono:'JetBrains Mono',monospace
+    }
+    a{color:var(--teal);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin:0 auto;padding:0 24px}
+    section{padding:80px 0}
+    .sec-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+    h2{font-size:32px;font-weight:700;color:var(--text);margin-bottom:16px}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:box-shadow .2s}
+    nav.scrolled{box-shadow:var(--shadow)}
+    .nav-inner{display:flex;align-items:center;gap:20px;height:60px;max-width:1100px;margin:0 auto;padding:0 24px}
+    .nav-links{display:flex;gap:2px;margin-left:auto}
+    .nav-links a{font-size:13px;font-weight:500;color:var(--muted);padding:6px 11px;border-radius:6px;transition:color .15s,background .15s}
+    .nav-links a:hover,.nav-links a.active{color:var(--teal);background:var(--teal-l);text-decoration:none}
+    .nav-links a.hl{color:var(--teal);background:var(--teal-l)}
+    .nav-cta{font-size:13px;font-weight:600;background:var(--teal);color:#fff!important;padding:7px 18px;border-radius:20px;transition:background .15s,transform .1s;flex-shrink:0}
+    .nav-cta:hover{background:var(--teal-d);text-decoration:none;transform:translateY(-1px)}
+    .nav-burger{display:none;background:none;border:none;cursor:pointer;font-size:22px;color:var(--text);padding:4px 8px;line-height:1;margin-left:auto;flex-shrink:0}
+
+    /* HERO */
+    #hero{background:linear-gradient(135deg,var(--navy) 0%,#0d3d2e 100%);padding:100px 0;color:#fff;position:relative;overflow:hidden}
+    #hero::before{content:'';position:absolute;top:-40%;right:-8%;width:500px;height:500px;background:radial-gradient(circle,rgba(15,110,86,.3) 0%,transparent 70%);border-radius:50%}
+    .hero-grid{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:center;position:relative}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;background:rgba(15,110,86,.3);color:#6ee7c5;border:1px solid rgba(15,110,86,.6);padding:4px 12px;border-radius:20px;margin-bottom:20px}
+    .hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:#6ee7c5;animation:blink 2s infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+    .hero-name{font-size:54px;font-weight:700;line-height:1.1;margin-bottom:10px;letter-spacing:-1px}
+    .hero-name em{color:#6ee7c5;font-style:normal}
+    .hero-sub{font-size:19px;font-weight:300;color:rgba(255,255,255,.7);margin-bottom:24px;letter-spacing:1px}
+    .hero-tagline{font-size:15px;color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:36px;max-width:480px}
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-p{background:var(--teal);color:#fff;padding:12px 28px;border-radius:8px;font-weight:600;font-size:14px;transition:transform .15s,box-shadow .15s;display:inline-block}
+    .btn-p:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(15,110,86,.4);text-decoration:none;color:#fff}
+    .btn-o{background:transparent;color:#fff;padding:12px 28px;border-radius:8px;font-weight:500;font-size:14px;border:1.5px solid rgba(255,255,255,.3);transition:border-color .15s,background .15s;display:inline-block}
+    .btn-o:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.05);text-decoration:none;color:#fff}
+
+    /* PROFILE PHOTO */
+    .hero-right{display:flex;flex-direction:column;align-items:center;gap:20px}
+    .profile-ring{width:128px;height:128px;border-radius:50%;background:linear-gradient(135deg,#6ee7c5 0%,#185FA5 100%);padding:3px;margin:0 auto;flex-shrink:0}
+    .profile-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#0d2235;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#6ee7c5;font-family:var(--mono);letter-spacing:-1px;user-select:none}
+    .profile-inner img{width:100%;height:100%;object-fit:cover;display:block}
+    .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+    .stat-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:20px 16px;text-align:center}
+    .stat-num{display:block;font-size:28px;font-weight:700;color:#6ee7c5;font-family:var(--mono)}
+    .stat-lbl{display:block;font-size:11px;color:rgba(255,255,255,.45);margin-top:4px}
+
+    /* ABOUT */
+    #about{background:var(--white)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+    .about-text p{color:var(--muted);margin-bottom:16px;line-height:1.8;font-size:15px}
+    .bring-list{list-style:none;margin-bottom:18px;display:flex;flex-direction:column;gap:7px}
+    .bring-list li{font-size:13px;color:var(--text);padding-left:20px;position:relative;line-height:1.5}
+    .bring-list li::before{content:'✓';position:absolute;left:0;color:var(--teal);font-weight:700;font-size:12px}
+    .award-card{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--bg);margin-bottom:10px}
+    .award-icon{font-size:22px;flex-shrink:0}
+    .award-title{font-size:13px;font-weight:600;color:var(--text)}
+    .award-desc{font-size:12px;color:var(--muted);margin-top:2px}
+
+    /* EXPERIENCE */
+    #experience{background:var(--bg)}
+    .timeline{position:relative;padding-left:28px}
+    .timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--teal),#ccc)}
+    .tl-item{position:relative;margin-bottom:36px}
+    .tl-item::before{content:'';position:absolute;left:-24px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--teal);border:2px solid #fff;box-shadow:0 0 0 3px rgba(15,110,86,.2)}
+    .tl-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:22px 24px;transition:box-shadow .2s,transform .2s}
+    .tl-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+    .tl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+    .tl-company{font-size:17px;font-weight:700;color:var(--text)}
+    .tl-company-sub{font-size:11px;color:var(--muted);font-weight:400}
+    .tl-role{font-size:14px;color:var(--teal);font-weight:600;margin-bottom:12px}
+    .tl-period{font-size:12px;font-family:var(--mono);background:var(--teal-l);color:var(--teal);padding:3px 10px;border-radius:20px;white-space:nowrap}
+    .tl-bullets{list-style:none;display:flex;flex-direction:column;gap:6px}
+    .tl-bullets li{font-size:13px;color:var(--muted);padding-left:16px;position:relative;line-height:1.5}
+    .tl-bullets li::before{content:'→';position:absolute;left:0;color:var(--teal);font-size:11px;top:1px}
+    .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+    .chip{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+
+    /* PROJECT HIGHLIGHTS */
+    #projects{background:var(--white)}
+    .projects-intro{color:var(--muted);max-width:580px;margin-bottom:36px;font-size:15px;line-height:1.8}
+    .projects-nda{font-size:11px;color:var(--muted);font-style:italic;margin-bottom:32px;display:flex;align-items:center;gap:6px}
+    .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .case-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:box-shadow .2s,transform .2s}
+    .case-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+    .case-top{height:4px}
+    .case-body{padding:22px}
+    .case-co{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    .case-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:16px;line-height:1.3}
+    .case-block{margin-bottom:14px}
+    .case-block-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+    .case-block-text{font-size:13px;color:var(--muted);line-height:1.65}
+    .case-impact{background:var(--teal-l);border-radius:var(--r-sm);padding:10px 14px}
+    .case-impact .case-block-label{color:var(--teal)}
+    .case-impact .case-block-text{color:var(--teal-d);font-weight:500}
+    @media(max-width:900px){.case-grid{grid-template-columns:1fr}}
+
+    /* SKILLS */
+    #skills{background:var(--white)}
+    .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:32px}
+    .skill-group{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:20px}
+    .skill-group-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .skill-icon{width:28px;height:28px;border-radius:6px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;font-size:14px}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{font-size:12px;padding:4px 12px;border-radius:20px;background:var(--white);border:1px solid var(--border);color:var(--text);font-weight:500;transition:border-color .15s,color .15s,background .15s;cursor:default}
+    .tag:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-l)}
+
+    /* DEMOS */
+    #demos{background:var(--navy);padding:80px 0}
+    #demos .sec-label{color:#6ee7c5}
+    #demos h2{color:#fff}
+    .demos-intro{color:rgba(255,255,255,.5);max-width:560px;margin-bottom:48px;font-size:15px}
+    .demos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .demo-card{background:var(--navy-m);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+    .demo-head{padding:18px 20px 14px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+    .demo-title{font-size:15px;font-weight:700;color:#fff}
+    .demo-sub{font-size:11px;color:rgba(255,255,255,.4);margin-top:2px}
+    .live-badge{font-size:10px;font-weight:700;letter-spacing:.06em;background:rgba(110,231,197,.15);color:#6ee7c5;border:1px solid rgba(110,231,197,.3);padding:3px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+    .demo-body{padding:18px;flex:1;display:flex;flex-direction:column;gap:11px}
+    .d-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:3px}
+    .d-input,.d-inp{width:100%;background:var(--navy-l);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:8px 11px;font-size:12px;font-family:var(--mono);color:#fff;outline:none;transition:border-color .15s}
+    .d-input:focus,.d-inp:focus{border-color:var(--teal)}
+    .d-input::placeholder,.d-inp::placeholder{color:rgba(255,255,255,.2)}
+    textarea.d-input{min-height:130px;resize:vertical;line-height:1.5}
+    .d-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .d-btn{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--teal);color:#fff;border:none;border-radius:6px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Sora',sans-serif;transition:background .15s,transform .1s;width:100%}
+    .d-btn:hover{background:var(--teal-d);transform:translateY(-1px)}
+    .d-btn-sec{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+    .d-btn-sec:hover{background:rgba(255,255,255,.1)}
+    .d-out{background:#061218;border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:12px;font-family:var(--mono);font-size:11px;color:#6ee7c5;min-height:60px;word-break:break-all;line-height:1.6;white-space:pre-wrap;overflow-x:auto}
+    .d-out.ph{color:rgba(255,255,255,.2);font-style:italic}
+    .json-panel{background:#061218;border:1px solid rgba(255,255,255,.06);border-radius:6px;overflow:hidden}
+    .json-tabs{display:flex;border-bottom:1px solid rgba(255,255,255,.06)}
+    .json-tab{font-size:11px;padding:6px 14px;color:rgba(255,255,255,.35);cursor:pointer;transition:color .15s,background .15s;border:none;background:none;font-family:var(--mono)}
+    .json-tab.active{color:#6ee7c5;background:rgba(110,231,197,.07)}
+    .json-body{padding:12px;font-family:var(--mono);font-size:11px;color:#6ee7c5;min-height:80px;white-space:pre;overflow-x:auto}
+    .json-body .jk{color:#85c1e9}.json-body .jv{color:#82e0aa}.json-body .jn{color:#f0b27a}
+    .d-expiry{font-size:11px;font-family:var(--mono);color:rgba(255,255,255,.3);text-align:right}
+    .d-expiry.ok{color:#6ee7c5}.d-expiry.bad{color:#f1948a}
+    .d-fields{display:flex;flex-direction:column;gap:6px}
+    .d-field{display:flex;gap:8px;align-items:flex-start;font-size:11px}
+    .d-fk{font-family:var(--mono);color:#85c1e9;width:85px;flex-shrink:0}
+    .d-fv{color:#82e0aa;font-family:var(--mono);word-break:break-all}
+    .v-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600}
+    .v-badge.ok{background:rgba(110,231,197,.15);color:#6ee7c5}
+    .v-badge.bad{background:rgba(241,148,138,.15);color:#f1948a}
+    .xslt-out{border-radius:6px;min-height:100px;overflow:hidden}
+    .xslt-out iframe{width:100%;border:none;display:block;border-radius:6px;min-height:100px;background:#fff}
+
+    /* CODE */
+    #code{background:var(--bg)}
+    .code-tabs-nav{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:24px;overflow-x:auto}
+    .code-tab{padding:9px 16px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s;background:none;border-top:none;border-left:none;border-right:none;font-family:'Sora',sans-serif}
+    .code-tab.active{color:var(--teal);border-bottom-color:var(--teal)}
+    .code-tab:hover{color:var(--text)}
+    .code-panel{display:none}.code-panel.active{display:block}
+    .code-box{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+    .code-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--bg)}
+    .code-fname{font-size:12px;font-weight:500;font-family:var(--mono);color:var(--muted)}
+    .code-acts{display:flex;gap:8px;align-items:center}
+    .try-btn{font-size:11px;padding:4px 12px;border-radius:20px;background:var(--teal-l);color:var(--teal);font-weight:600;border:none;cursor:pointer;font-family:'Sora',sans-serif;transition:background .15s}
+    .try-btn:hover{background:#c5ead8}
+    .copy-btn{font-size:11px;padding:4px 12px;border-radius:6px;border:1px solid var(--border);background:var(--white);cursor:pointer;color:var(--muted);font-family:'Sora',sans-serif;transition:background .15s}
+    .copy-btn:hover{background:var(--bg)}
+    pre{padding:20px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.75;color:var(--text)}
+    .kw{color:#185FA5}.str{color:#3B6D11}.cmt{color:var(--muted);font-style:italic}.fn{color:#534AB7}.ty{color:#993C1D}.num{color:#854F0B}
+
+    /* EDUCATION */
+    #education{background:var(--white)}
+    .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+    .edu-card{border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;background:var(--bg);transition:box-shadow .2s}
+    .edu-card:hover{box-shadow:var(--shadow)}
+    .edu-year{font-size:11px;font-family:var(--mono);color:var(--teal);font-weight:600;margin-bottom:6px}
+    .edu-deg{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+    .edu-school{font-size:12px;color:var(--muted)}
+    .edu-note{font-size:11px;color:var(--teal);margin-top:6px;font-style:italic}
+    .lang-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+    .lang-badge{display:flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--border);border-radius:24px;background:var(--white)}
+    .lang-name{font-size:13px;font-weight:600;color:var(--text)}
+    .lang-lvl{font-size:11px;color:var(--muted)}
+
+    /* CONTACT */
+    #contact{background:var(--navy);padding:80px 0}
+    #contact .sec-label{color:#6ee7c5}
+    #contact h2{color:#fff}
+    .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:40px}
+    .contact-card{background:var(--navy-m);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:20px;display:flex;align-items:flex-start;gap:14px;transition:border-color .2s}
+    .contact-card:hover{border-color:var(--teal)}
+    .c-icon{font-size:18px;width:36px;height:36px;background:rgba(15,110,86,.2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .c-lbl{font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.06em}
+    .c-val{font-size:13px;color:#fff;font-weight:500;margin-top:3px;word-break:break-all}
+    .c-val a{color:#6ee7c5}
+    .c-val a:hover{text-decoration:underline}
+
+    /* AI AGENTS */
+    #ai-agents{background:var(--bg)}
+    .ai-intro{color:var(--muted);max-width:600px;margin-bottom:40px;font-size:15px;line-height:1.8}
+    .persona-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:36px}
+    .persona-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px 16px;text-align:center;transition:box-shadow .2s,transform .15s}
+    .persona-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+    .persona-icon{font-size:28px;margin-bottom:10px}
+    .persona-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}
+    .persona-spec{font-size:11px;color:var(--muted);line-height:1.5}
+    .ai-embed-wrap{border-radius:var(--r);overflow:hidden;border:1px solid var(--border);background:var(--white);box-shadow:var(--shadow-lg);margin-bottom:20px;position:relative}
+    .ai-embed-bar{background:var(--navy);padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+    .ai-embed-dots{display:flex;gap:6px}
+    .ai-embed-dots span{width:10px;height:10px;border-radius:50%}
+    .ai-embed-frame{width:100%;height:680px;border:none;display:block}
+    .ai-links{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .ai-link-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:9px 20px;border-radius:8px;transition:transform .15s,box-shadow .15s;text-decoration:none}
+    .ai-link-btn.primary{background:var(--teal);color:#fff}
+    .ai-link-btn.primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(15,110,86,.35);text-decoration:none;color:#fff}
+    .ai-link-btn.secondary{background:var(--white);color:var(--text);border:1px solid var(--border)}
+    .ai-link-btn.secondary:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none}
+    .ai-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;background:var(--purple-l);color:var(--purple);padding:4px 12px;border-radius:20px;margin-bottom:16px}
+    @media(max-width:900px){.persona-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.persona-grid{grid-template-columns:1fr 1fr}.ai-embed-frame{height:500px}}
+
+    #tt-map .leaflet-pane{z-index:1}
+    .tt-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .d-btn-active{background:#4f46e5!important;border-color:#4f46e5!important}
+    footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding:24px 0;text-align:center}
+    footer p{font-size:12px;color:rgba(255,255,255,.3)}
+    footer a{color:rgba(255,255,255,.5)}
+
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(4,1fr)}.about-grid{grid-template-columns:1fr}.demos-grid{grid-template-columns:1fr}.hero-name{font-size:42px}.hero-right{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:16px}}
+    @media(max-width:600px){h2{font-size:26px}.nav-links{display:none;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:8px 0;box-shadow:var(--shadow);margin-left:0;z-index:200}.nav-links.open{display:flex}.nav-links a{padding:10px 24px;border-radius:0;font-size:14px;color:var(--text)}.nav-cta{display:none}.nav-burger{display:flex}.hero-name{font-size:34px}.stat-grid{grid-template-columns:1fr 1fr}section{padding:60px 0}#hero{padding:60px 0 48px}.hero-tagline{font-size:14px}}
+    @media(max-width:480px){.d-row{grid-template-columns:1fr}.hero-btns{flex-direction:column}.hero-btns a{text-align:center}#tt-results>div{grid-template-columns:1fr 1fr!important}}
+  
+</style>
+<style>html{scroll-padding-top:68px}body{font-family:Inter,Arial,sans-serif}#hero{padding:60px 0 40px;background:radial-gradient(ellipse at 90% 0,#154959,transparent 58%),#0d2033}
+.hero-tagline{color:#d4e4ea;font-size:17px;margin-bottom:20px;max-width:560px}.hero-sub{color:#9ce4d8;font-size:21px;margin-bottom:14px;letter-spacing:0}.hero-name em{color:white}.hero-name{letter-spacing:-2px}.hero-grid{gap:32px}.hero-btns a{padding:11px 19px}.paths{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:35px}.paths a{padding:18px;color:white;border:1px solid #ffffff40;border-radius:12px;background:#ffffff07;line-height:1.45}.paths small,.paths strong{display:block}.paths small{color:#77e3c7;letter-spacing:1.6px;font-size:11px}.paths strong{font-size:18px;margin:6px 0}.paths a:hover{background:#ffffff15;text-decoration:none}.paths span{color:#c5d8e3;font-size:14px}
+#simulator{background:#e6f2f0}.bench{margin-top:24px;padding:25px;border-radius:16px;background:white;box-shadow:var(--shadow)}.tools,#metrics{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bench button,.bench select,.bench label{font:600 14px Inter,Arial;color:#0c554c;background:#e8f6f2;border:0;border-radius:7px;padding:10px;cursor:pointer}.bench input{max-width:190px}.bench button:disabled{opacity:.44;cursor:default}#send,.bench button:hover:enabled{background:#09614f;color:white}.bench .sub,#notice{font-size:14px;color:#455a6a;margin:16px 0}#metrics div{flex:1;min-width:101px;background:#122d40;padding:12px;border-radius:8px;color:#fff;font-weight:600}.scroll{overflow:auto;margin:18px 0}.scroll table{width:100%;text-align:left;border-collapse:collapse;font-size:14px}.scroll td,.scroll th{padding:6px 9px;border-bottom:1px solid #dee5ed;white-space:nowrap}.scroll td{max-width:310px;overflow:auto}.bench pre{background:#102c40;color:#aee7d9;border-radius:10px;padding:18px;overflow:auto;margin-top:12px}.bench summary{cursor:pointer;font-weight:bold}
+section *{min-width:0}section{overflow-wrap:anywhere}.demo-card{overflow:hidden}.d-out{overflow:auto}#tt-map *{min-width:revert}#tt-map{background:#dae6eb}.route-pin{background:#06765e;color:white;border:2px solid white;box-shadow:0 1px 4px #0004;text-align:center;border-radius:100%;font:bold 14px/22px Arial}
+@media(max-width:1020px){.nav-links{display:none;position:absolute;top:60px;left:0;right:0;background:white;padding:12px;flex-direction:column}.nav-links.open{display:flex}.nav-burger{display:flex}.paths{gap:8px}}
+@media(max-width:740px){.paths,.demos-grid,.case-grid{grid-template-columns:1fr}.paths a{padding:12px}.paths strong{margin:3px 0}.bench{padding:13px}.hero-right{display:block}.profile-ring{display:none}#hero{padding:32px 0}.container{padding:0 17px}.hero-tagline{font-size:15px}.hero-sub{font-size:18px}.hero-grid{gap:22px}.code-tabs{flex-wrap:wrap}.tl-head{flex-wrap:wrap}.hero-btns a{font-size:13px;padding:10px}.stat-grid{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+.stat-lbl{color:#c2d5df}#brand{color:#10374a;font-size:17px;font-weight:750;white-space:nowrap;letter-spacing:-.6px}#brand b{color:#0b7962}.nav-links a{padding:6px 8px}.profile-ring img{object-position:center 43%}.bench input{font-size:12px}.paths strong{letter-spacing:-.4px}
+@media(max-width:740px){.hero-badge{font-size:11px}.hero-name{font-size:32px}.hero-btns a{flex:1;text-align:center}.nav-cta{display:none}}
+[id^=demo-]{scroll-margin-top:18px}.code-hdr{flex-wrap:wrap;gap:10px}.code-fname{overflow-wrap:anywhere}.bench input{max-width:100%}.bench label{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+</style><style>:root{--paper:#fff9ee;--ink:#12110f;--accent:#ff580f;--text:var(--ink);--muted:#514d47;--bg:var(--paper);--white:var(--paper);--border:#b8b0a3;--teal:var(--ink);--teal-d:#883400;--teal-l:#ffe1c9;--navy:#161513;--navy-m:#242321;--navy-l:#32302d;--r:0;--r-sm:0;--shadow:none;--shadow-lg:none;--mono:'Courier New',monospace}
+body,#main-nav,#hero,#projects,#simulator,#education{background:var(--paper);color:var(--ink)}
+body{font:16px/1.48 Arial,Helvetica,sans-serif}
+.container,.nav-inner{max-width:1380px;padding:0 clamp(18px,5vw,68px)}
+#main-nav{border-color:var(--ink);z-index:1500}
+#brand{display:flex;align-items:center;gap:14px;color:var(--ink);font-size:clamp(17px,2vw,26px);letter-spacing:-.06em;font-weight:800}
+.nav-links{gap:16px}.nav-links a{color:var(--ink);font:600 16px Arial;border-radius:0;padding:12px 4px}
+.nav-links a:hover,.nav-links a.active{background:transparent;box-shadow:inset 0 -4px var(--accent)}
+#hero{padding:clamp(28px,3vw,54px) 0}
+.cover{display:grid;grid-template-columns:47% 53%;align-items:center}
+.cover img,.mini{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+figcaption,.sec-label,small{font:600 clamp(12px,1vw,15px)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+figcaption{padding-left:9%}.sec-label{margin-bottom:1.5em}
+.sec-label:before{content:'';display:inline-block;width:.85em;height:.85em;background:var(--accent);margin-right:.8em}
+h1,.cover h3{font:800 clamp(40px,4.95vw,69px)/.99 Arial;letter-spacing:-.066em}
+h1 span,h3 span{color:var(--accent)}
+.lead{max-width:23em;font-size:clamp(19px,2vw,28px);line-height:1.22;letter-spacing:-.03em;margin:1em 0}
+.actions,.directory{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.actions a,.directory a,article a{font:600 16px var(--mono);padding:12px 0;text-decoration:underline;text-underline-offset:5px}
+.actions .launch{padding:15px 20px;font:700 clamp(17px,1.55vw,22px) Arial;letter-spacing:-.035em;background:var(--accent);text-decoration:none}
+.launch:hover,.work summary:hover{background:#ffdfbe}
+.facts{font:600 clamp(12px,1.23vw,17px) var(--mono);margin-top:2em}.facts i{margin:0 .46em;font-style:normal}
+#projects{padding:0 0 38px}.workTitle,.work summary,.line{border-top:1px solid;align-items:center;padding:12px 0}
+.workTitle{display:flex;justify-content:space-between;border-width:2px}
+h2{font:800 clamp(33px,3.6vw,54px)/1.06 Arial;letter-spacing:-.055em}.workTitle h2{margin:0}
+.work summary{display:grid;grid-template-columns:7% 29% 1fr auto;cursor:pointer;list-style:none;font:clamp(15px,1.5vw,21px) var(--mono)}
+.work summary::-webkit-details-marker{display:none}
+.work b{font:700 clamp(22px,2vw,32px) Arial;letter-spacing:-.045em}
+.work summary:after{content:'↗';font:26px Arial}.work[open] summary:after{content:'−'}
+.work[open] summary{background:var(--ink);color:var(--paper);padding-inline:14px}
+.line{display:grid;grid-template-columns:30% 1fr;gap:12px;padding:20px 12px;font:17px/1.5 var(--mono)}
+.line:last-of-type{background:var(--accent)}article a{display:inline-block;margin:10px}
+article .cover{padding:28px 0}
+.directory{border-top:1px solid;padding-top:12px}.directory small{margin-right:auto}
+section{padding:50px 0}#simulator{border-block:2px solid}.mini{float:right;width:22%;max-width:245px}
+.bench{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:12px 20px;padding:0;background:none;clear:both}
+.bench>*{grid-column:1/-1;min-width:0}.bench .scroll{grid-column:1;grid-row:4;margin:0}
+.bench details{grid-column:2;grid-row:4;border-left:1px solid;padding-left:16px}
+.bench .sub,#notice{margin:2px 0;color:var(--muted)}
+.bench pre{background:none;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);padding:0;font:14px/1.6 var(--mono)}
+.bench button,.bench select,.bench label,#metrics div{background:transparent;color:var(--ink);font:600 15px var(--mono);border-radius:0;min-height:44px}
+.bench button{text-decoration:underline;text-underline-offset:4px}
+#send:enabled,#retry:enabled,.bench button:hover:enabled{background:var(--accent);color:var(--ink)}
+#send:disabled{background:none;color:#444}
+#metrics{border-block:1.5px solid;gap:0}#metrics div{font-size:18px}
+.scroll table{font:15px var(--mono)}.scroll td,.scroll th{padding:3px 5px;border-color:var(--border)}
+.chosen{background:#ffdfbe}
+.tag,.chip,.tl-period,.d-btn,.d-input,.d-inp,.d-out,.copy-btn,.live-badge,.ai-tag,.persona-card,.award-card,.lang-badge,.edu-card,.contact-card{border-radius:0}
+.tl-card,.skill-group,.edu-card,.persona-card,.award-card{border:0;border-top:1px solid var(--ink);background:none}
+#demos .sec-label,#contact .sec-label,.live-badge,.c-val a{color:#ffa774}
+.d-btn:not(.d-btn-sec),.code-tab.active,.copy-btn{background:var(--accent);color:var(--ink)}
+.d-btn:hover,.copy-btn:hover{color:white}.d-out.ph{color:#aba69f}
+.c-icon,.persona-icon,.award-icon,.skill-icon{display:none}
+@media(max-width:1020px){.nav-links{gap:0;background:var(--paper);border-bottom:1px solid}.nav-links a{min-height:44px}.bench{display:block}.bench details{border:none;padding:0}.bench>*{margin-block:15px!important}.actions{gap:6px 14px}.actions a{font-size:15px}}
+@media(max-width:800px){
+.cover{display:block}#brand svg{width:54px}#brand{gap:10px;font-size:20px}.nav-burger{min-width:44px;min-height:44px}
+h1,.cover h3{font-size:clamp(32px,10.4vw,62px)}.lead{font-size:clamp(18px,4.9vw,23px)}
+.actions .launch{font-size:17px}.facts{font-size:clamp(11px,3.2vw,16px);margin-top:16px}.facts i{margin:0}
+figure{max-width:490px;margin:16px auto 0}figcaption{display:none}#hero{padding-bottom:12px}
+.work summary{grid-template-columns:1fr auto;gap:4px;font-size:14px}
+.work summary small,.workTitle small{display:none}.work summary span{grid-column:1}.work summary:after{grid-column:2;grid-row:1/3}.line{display:block;font-size:15px}.line b{display:block;margin-bottom:8px}
+.directory{gap:4px 16px}.directory small{width:100%}.directory a{font-size:14px}
+.mini{display:none}.tools{gap:8px}.bench label{flex-wrap:wrap;max-width:100%}
+#metrics div{flex:1 0 50%;font-size:16px}.scroll thead{display:none}.scroll tr{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;border-bottom:1px solid;padding:6px 0}
+.scroll td{border:none;white-space:normal;overflow-wrap:anywhere;font-size:13px;max-width:none}
+.scroll td:nth-child(4){grid-row:2;grid-column:1/3}.scroll td:nth-child(5){grid-row:2;grid-column:3/5}.scroll td:nth-child(5):before{content:'Attempts: '}
+.scroll td button{padding:6px}.scroll table,.scroll tbody{display:block}
+input,select,textarea,.d-input,.d-inp{font-size:16px!important}.d-btn,.code-tab,.copy-btn{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+#hero::before{display:none}
+.work:not([open]) summary:after{content:'→';transform:rotate(-45deg);color:#c24000}
+#nav-burger{font-size:0}#nav-burger:before{content:'';display:block;width:22px;height:10px;border-block:3px solid}
+@media(max-width:360px){#brand{font-size:17px}.nav-inner{gap:4px}.facts{letter-spacing:-.3px}}
+.bench label:has(#upload){position:relative;text-decoration:underline;text-underline-offset:4px}
+.bench label:focus-within{outline:2px solid}
+.bench #upload{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+@media(max-width:800px){#simulator{padding:24px 0}.bench .tools:first-child{display:grid;grid-template-columns:1fr 1fr;gap:2px}.bench .tools:first-child>*{justify-content:center;text-align:center;font-size:14px;padding:3px}.bench label:has(#erp){grid-column:1/-1;grid-row:2}.bench #template{grid-row:3;grid-column:1/-1}.bench>*{margin-block:6px!important}.bench .sub{font-size:13px}}
+</style><style>#simulator,#code,#demos{--text:#fff9ee;--muted:#c6c2ba;--border:#494842;--white:#252421;--bg:#201f1d;color:var(--text);background:var(--navy);border:0;padding:54px 0;color-scheme:dark}
+#simulator,#demos{border-bottom:1px solid var(--border)}
+#simulator .sec-label,#code .sec-label{color:#ffa774}
+#simulator h2 span{color:var(--accent)}
+.labHead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.labHead p:last-child{color:#d2cfc8;max-width:68ch}
+.engine{width:20%;flex:none}
+@media(prefers-reduced-motion:no-preference){
+.moving #slip{animation:feed 1s ease-in-out}
+.moving #axle{transform-origin:117px 47px;animation:spin 1s ease-in-out}
+@keyframes feed{0%{transform:translateX(0)}45%{transform:translateX(66px);opacity:1}55%,75%{transform:translateX(66px);opacity:0}76%{transform:translateX(-16px);opacity:0}100%{transform:translateX(0);opacity:1}}
+@keyframes spin{to{transform:rotate(270deg)}}}
+#flow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;margin:26px 0 18px;counter-reset:step}
+#flow li{counter-increment:step;border-top:3px solid #585651;padding:10px 0 0;color:#bbb8b2;font-weight:bold}
+#flow li:before{content:'0' counter(step) '  ';font:14px var(--mono)}
+#flow li:after{content:attr(data-info);display:block;font:14px var(--mono);margin-top:4px}
+#flow li.complete{border-color:#8ad8b5;color:#a3e4c8}
+#flow li.current{border-color:var(--accent);color:#ff9e69}
+.bench{grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:10px 18px;margin-top:16px}
+.bench button,.bench label,.bench select,#metrics div,.bench #notice,.bench .sub,.bench pre{color:#fff9ee}
+.bench button,.bench label,.bench select{font-size:14px;text-decoration:none;border:1px solid #625f58;background:#252421;padding:8px 12px}
+.bench label:has(#upload){text-decoration:none}.bench label:has(select){padding:0;border:0;background:none;color:#dbd6ce}
+.bench select{cursor:pointer}#simulator :focus-visible,.bench label:focus-within{outline:2px solid #ff9e69;outline-offset:2px}
+#metrics{border-color:var(--border);background:#242321}#metrics div{font-size:16px;text-align:center}
+#metrics div:nth-child(3){color:#a3e4c8}#metrics div:nth-child(4){color:#ff9e69}
+.bench .sub,.bench #notice{color:#c6c2ba}
+.scroll{max-height:440px}.scroll table{font-size:14px}
+.scroll td,.scroll th{white-space:normal;overflow-wrap:anywhere;padding:5px 4px}
+.scroll th{color:#d3cdc4;font-size:12px;text-align:left}
+.scroll td button{padding:6px 8px;min-height:40px}
+.chosen{background:#432c1e;box-shadow:inset 3px 0 var(--accent)}
+.scroll td:first-child{padding-left:9px}
+[data-status=Retry] td:nth-child(4){color:#ff9e69}
+[data-status=Accepted] td:nth-child(4){color:#a3e4c8}
+.bench #inspector{grid-row:4;grid-column:2;min-width:0}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:100%;background:#10100f;border:1px solid var(--border)}
+.compare>div+div{border-left:1px solid var(--border)}
+.compare h3{font:600 14px var(--mono);color:#ffa774;border-bottom:1px solid var(--border);padding:10px}
+.compare pre{font:13px/1.5 var(--mono);margin:0;padding:10px;overflow-wrap:anywhere;tab-size:2}
+#simulator button:disabled{color:#aaa59c;background:none;opacity:.68}
+#simulator #send:enabled,#simulator #retry:enabled{background:var(--accent);color:#12110f;border-color:var(--accent)}
+#simulator button:hover:enabled,#simulator label:has(#upload):hover{background:#ffa774;color:#12110f}
+#code .kw{color:#ff9c68}#code .str{color:#a3e4c8}#code .fn{color:#b5cafa}#code .ty{color:#ffcd88}#code .num{color:#f9baf2}
+#code pre{font-size:14px}#code .code-tabs-nav{flex-wrap:wrap}
+#code .try-btn,#code .copy-btn{border-radius:0;min-height:40px;font:600 14px var(--mono);color:#111}
+#code .copy-btn:hover{background:#ffa774}
+.askcv{color:#ffad7c;display:inline-block;padding:12px 0;text-decoration:underline}
+@media(max-width:1200px){.bench{display:block}.bench>*{margin-block:14px!important}}
+@media(max-width:800px){
+#simulator,#demos,#code{padding:32px 0}
+.engine{width:82px;position:absolute;top:0;right:0}.labHead{position:relative}
+.labHead .sec-label{max-width:calc(100% - 90px);min-height:34px}
+#flow{grid-template-columns:1fr 1fr;gap:12px}
+#flow li{font-size:15px;padding:6px 0}
+#flow li:after{font-size:13px}
+#simulator .bench .tools:first-child{display:flex;gap:6px}
+#simulator .bench .tools:first-child>*{font-size:13px;padding:6px;flex:auto}
+#simulator .bench .tools:first-child label:has(select){order:-1;width:100%;padding:0;justify-content:flex-start}
+#simulator .bench .tools:first-child select{flex:1}
+#metrics div{font-size:14px;padding:6px;min-height:30px}
+.scroll{max-height:none}
+.scroll tr{grid-template-columns:auto minmax(0,1fr) auto auto}
+.scroll td button{min-height:44px}
+.scroll .recordMore,.recordMore td{display:block;padding:0;overflow:visible}
+.bench>#inspector{display:none}.compare{height:auto}
+.bench .tools:last-of-type button{width:100%}
+.bench .scroll+.tools button{flex:auto}
+#simulator #send:disabled,#simulator #retry:disabled{display:none}
+#code .code-tab{padding:9px 11px}
+}
+@media(max-width:560px){.compare{grid-template-columns:1fr}.compare>div+div{border:0;border-top:1px solid var(--border)}.actions .launch{font-size:16px;padding:14px 12px}}
+#simulator #send:disabled,#simulator #retry:disabled{display:none}
+#simulator .scroll{max-height: min(65vh,600px)}
+#simulator .scroll td button{min-height:44px}
+#simulator .scroll td{padding-block:3px}
+#simulator .scroll .recordMore td{padding:0}
+#simulator .bench .compare pre{max-height:400px;overflow:auto}
+#simulator .scroll td:nth-child(2){max-width:190px}
+@media(max-width:800px){#simulator .scroll{max-height:none}#simulator .scroll:has(tr:nth-child(12)){max-height:65vh}}
+</style><link rel="stylesheet" href="field-notes.css"></head>
+<body class="lab">
+<a class="skip" href="#content">Skip to content</a><nav id="main-nav"><div class="nav-inner">
+<a id="brand" href="./"><svg aria-hidden="true" width="76" height="25" viewBox="0 0 96 30" fill="none" stroke="currentColor" stroke-width="6"><path d="M3 9L9 3H21L27 9V21L21 27H9L3 21Z M58 3H39L34 8V11L38 15H53L57 19V22L52 27H32 M65 30V5L79 19L93 5V30"/></svg>Ofer Sadeh Man</a>
+<div class="nav-links" id="nav-links"><a href="./">Portfolio</a><a href="./#simulator">ERP Simulator</a><a href="#demos">Tools</a><a href="#code">Code</a><a href="#contact">Contact</a></div><button class="nav-burger" id="nav-burger" onclick="toggleNav()" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">☰</button></div></nav>
+<main id="content"><section id="demos"><div class="container"><div class="labHead"><div><h1>Integration Lab</h1><p>Choose a task. Use sample data and demo keys only. The routing tool uses external maps and routing services.</p></div><figure class="plate"><svg viewBox="0 0 300 125" aria-hidden="true" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"><g opacity=".6" stroke-width=".7"><path d="M56 107l-7 5"/><path d="M60 107l-7 5"/><path d="M64 107l-7 5"/><path d="M68 107l-7 5"/><path d="M72 107l-7 5"/><path d="M76 107l-7 5"/><path d="M80 107l-7 5"/><path d="M84 107l-7 5"/><path d="M88 107l-7 5"/><path d="M92 107l-7 5"/><path d="M96 107l-7 5"/><path d="M100 107l-7 5"/><path d="M104 107l-7 5"/><path d="M108 107l-7 5"/><path d="M112 107l-7 5"/><path d="M116 107l-7 5"/><path d="M120 107l-7 5"/><path d="M124 107l-7 5"/><path d="M128 107l-7 5"/><path d="M132 107l-7 5"/><path d="M136 107l-7 5"/><path d="M140 107l-7 5"/><path d="M144 107l-7 5"/><path d="M148 107l-7 5"/><path d="M152 107l-7 5"/><path d="M156 107l-7 5"/><path d="M160 107l-7 5"/><path d="M164 107l-7 5"/><path d="M168 107l-7 5"/><path d="M172 107l-7 5"/><path d="M176 107l-7 5"/><path d="M180 107l-7 5"/><path d="M184 107l-7 5"/><path d="M188 107l-7 5"/><path d="M192 107l-7 5"/><path d="M196 107l-7 5"/><path d="M200 107l-7 5"/><path d="M204 107l-7 5"/><path d="M208 107l-7 5"/><path d="M212 107l-7 5"/><path d="M216 107l-7 5"/><path d="M220 107l-7 5"/><path d="M224 107l-7 5"/><path d="M228 107l-7 5"/><path d="M232 107l-7 5"/><path d="M236 107l-7 5"/><path d="M240 107l-7 5"/><path d="M244 107l-7 5"/><path d="M248 107l-7 5"/><path d="M252 107l-7 5"/><path d="M256 107l-7 5"/><path d="M21 11v92m-6-80h12m-12 76h12M280 11v92m-6-80h12m-12 76h12"/></g><path d="M63 87h178v12H63zM77 87V31h143v56M90 31V20h118v11M93 41h114v35H93z"/><circle cx="114" cy="59" r="15"/><circle cx="114" cy="59" r="6"/><path d="M114 44v9m0 12v9" stroke="#ed540e" stroke-width="3"/><circle cx="150" cy="59" r="15"/><circle cx="150" cy="59" r="6"/><path d="M150 44v9m0 12v9" stroke="#ed540e" stroke-width="3"/><circle cx="186" cy="59" r="15"/><circle cx="186" cy="59" r="6"/><path d="M186 44v9m0 12v9" stroke="#ed540e" stroke-width="3"/><path d="M26 59h68m112 0h67m-19-9 19 9-19 9" stroke="#ed540e" stroke-width="4"/><path d="M34 107h232"/></svg><figcaption>Fig. 05 / Data exchange</figcaption></figure></div><div class="rack"><div id="instruments"><a href="#demo-iban"><span>01</span>Validate bank details</a><a href="#demo-csv"><span>02</span>Clean a vendor CSV</a><a href="#demo-countries"><span>03</span>Look up country codes</a><a href="#demo-jwt"><span>04</span>Create a JWT</a><a href="#demo-saml"><span>05</span>Inspect a SAML response</a><a href="#demo-webhook"><span>06</span>Sign a webhook</a><a href="#demo-contracts"><span>07</span>Render a contract</a><a href="#demo-json"><span>08</span>Check a JSON payload</a><a href="#demo-base64"><span>09</span>Encode or decode Base64</a><a href="#demo-routing"><span>10</span>Model a travel delay</a></div><div class="demos-grid" id="station" tabindex="-1"><a class="back" href="#instruments">↑ Choose another tool</a>      <div id="demo-routing" class="demo-card" style="grid-column:1/-1">
+        <div class="demo-head">
+          <div><div class="demo-title">Field service routing · Simulate a local travel-time change</div><div class="demo-sub">Estimated times use the nearest sample origin’s speed, scaled by route length. External routing sends the selected points to OSRM.</div></div>
+          
+        </div>
+        <div class="demo-body">
+          <div id="tt-map" style="height:320px;border-radius:6px;overflow:hidden;border:1px solid var(--border)"></div>
+          <div class="tt-toolbar">
+            <button id="tt-btn-draw" class="d-btn d-btn-sec" style="flex:1;min-width:120px;width:auto" onclick="ttToggleDraw()">Draw polygon</button>
+            <button id="tt-btn-close" class="d-btn d-btn-sec" style="flex:1;min-width:140px;width:auto;display:none" onclick="ttClosePoly()" disabled>&#11042; Close polygon</button>
+            <button id="tt-btn-refresh" class="d-btn d-btn-sec" style="flex:1;min-width:160px;width:auto" onclick="ttRefreshGIS()" disabled>&#8635; Refresh GIS cache</button>
+            <button id="tt-btn-pick" class="d-btn d-btn-sec" style="flex:1;min-width:120px;width:auto" onclick="ttTogglePick()">Pick route</button>
+            <button id="tt-btn-calc" class="d-btn d-btn-sec" style="flex:1;min-width:140px;width:auto" onclick="ttCalculateRoute()" disabled>Calc travel time</button>
+            <button class="d-btn d-btn-sec" style="flex:1;min-width:120px;width:auto" onclick="ttResetDB()">Reset database</button>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:8px;cursor:pointer">
+            <input type="checkbox" id="tt-grid-chk" onchange="ttToggleGrid(this.checked)" style="accent-color:var(--teal);width:14px;height:14px">
+            Show route grid (300 lines)
+          </label>
+          <div class="d-expiry" id="tt-hint" style="text-align:left;min-height:16px;margin-top:4px"></div>
+          <div id="tt-results" style="display:none;margin-top:6px">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+              <div><div class="d-label">Route distance</div><div class="d-out" id="tt-dist" style="min-height:40px"></div></div>
+              <div><div class="d-label">Original time</div><div class="d-out" id="tt-orig-time" style="min-height:40px"></div></div>
+              <div><div class="d-label">Current time</div><div class="d-out" id="tt-curr-time" style="min-height:40px"></div></div>
+            </div>
+          </div>
+          <div class="d-expiry" id="tt-stats" style="margin-top:6px">300 routes &middot; 0 modified</div>
+          <div style="display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:4px">
+            <span>&#9679; <span style="color:#22c55e">green</span> &lt;10 min</span>
+            <span>&#9679; <span style="color:#f59e0b">amber</span> 10&ndash;25 min</span>
+            <span>&#9679; <span style="color:#ef4444">red</span> &gt;25 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- JWT DEMO -->
+      <div id="demo-jwt" class="demo-card">
+        <div class="demo-head">
+          <div><div class="demo-title">JWT generator</div><div class="demo-sub">Web Crypto API &middot; HMAC-SHA256</div></div>
+          
+        </div>
+        <div class="demo-body">
+          <div><label class="d-label" for="jwt-uid">User ID</label><input class="d-input" id="jwt-uid" value="john.doe" placeholder="userId"></div>
+          <div class="d-row">
+            <div><label class="d-label" for="jwt-role">Role</label><input class="d-input" id="jwt-role" value="admin"></div>
+            <div><label class="d-label" for="jwt-tenant">Tenant ID</label><input class="d-input" id="jwt-tenant" value="acme-corp"></div>
+          </div>
+          <div class="d-row">
+            <div><label class="d-label" for="jwt-secret">Secret Key</label><input class="d-input" id="jwt-secret" value="enterprise-secret-256!"></div>
+            <div><label class="d-label" for="jwt-exp">Expiry (min)</label><input class="d-input" id="jwt-exp" type="number" value="60" min="1"></div>
+          </div>
+          <button class="d-btn" onclick="doGenerateJWT()">Generate Token</button>
+          <div><div class="d-label">Signed JWT</div><div class="d-out ph" id="jwt-out">Generate a token to inspect its claims.</div></div>
+          <div class="json-panel" id="jwt-panel" style="display:none">
+            <div class="json-tabs">
+              <button class="json-tab active" aria-pressed="true" onclick="showJwtTab('header',this)">Header</button>
+              <button class="json-tab" aria-pressed="false" onclick="showJwtTab('payload',this)">Payload</button>
+            </div>
+            <div class="json-body" id="jwt-json"></div>
+          </div>
+          <div class="d-expiry" id="jwt-timer"></div>
+          <div class="d-row">
+            <button class="d-btn d-btn-sec" onclick="doCopyJWT(this)">Copy Token</button>
+            <button class="d-btn d-btn-sec" onclick="doClearJWT()">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAML DEMO -->
+      <div id="demo-saml" class="demo-card">
+        <div class="demo-head">
+          <div><div class="demo-title">SAML Assertion Parser</div><div class="demo-sub">DOMParser &middot; XPath &middot; Namespace-aware</div></div>
+          
+        </div>
+        <div class="demo-body">
+          <div><label class="d-label" for="saml-in">SAML XML &mdash; edit &amp; re-parse</label><textarea class="d-input" id="saml-in" style="min-height:155px"></textarea></div>
+          <button class="d-btn" onclick="doParseSAML()">Parse Assertion</button>
+          <div id="saml-fields" style="display:none">
+            <div class="d-label">Extracted Attributes</div>
+            <div class="json-panel"><div class="json-body d-fields" id="saml-attrs"></div></div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+              <div class="d-label" style="margin:0">Status:</div>
+              <span class="v-badge" id="saml-status">&mdash;</span>
+            </div>
+          </div>
+          <div class="d-out ph" id="saml-err" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- XSLT DEMO -->
+      <div id="demo-contracts" class="demo-card">
+        <div class="demo-head">
+          <div><div class="demo-title">XML &rarr; HTML Transformer</div><div class="demo-sub">XSLTProcessor &middot; DocuSign contract workflow</div></div>
+          
+        </div>
+        <div class="demo-body">
+          <div><label class="d-label" for="xslt-in">Contract XML &mdash; editable</label><textarea class="d-input" id="xslt-in" style="min-height:190px"></textarea></div>
+          <button class="d-btn" onclick="doTransformXSLT()">Transform to HTML</button>
+          <div id="xslt-wrap" style="display:none">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+              <div class="d-label" style="margin:0">Rendered Output</div>
+              <button class="d-btn d-btn-sec" style="width:auto;padding:4px 12px;font-size:11px" onclick="doDownloadXSLT()">&#8595; Download</button>
+            </div>
+            <div class="xslt-out" id="xslt-out"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BASE64 DEMO -->
+      <div id="demo-base64" class="demo-card">
+        <div class="demo-head">
+          <div><div class="demo-title">Base64 Encoder / Decoder</div><div class="demo-sub">SAML payloads &middot; API docs &middot; File uploads</div></div>
+          
+        </div>
+        <div class="demo-body">
+          <div><label class="d-label" for="b64-in">Input &mdash; plain text or base64</label><textarea class="d-input" id="b64-in" style="min-height:100px" placeholder="Paste text to encode, or base64 to decode..."></textarea></div>
+          <div class="d-row">
+            <button class="d-btn" onclick="doB64Encode()">Encode</button>
+            <button class="d-btn d-btn-sec" onclick="doB64Decode()">Decode</button>
+          </div>
+          <div><div class="d-label">Output</div><div class="d-out ph" id="b64-out">Choose Encode or Decode.</div></div>
+          <div class="d-expiry" id="b64-info"></div>
+          <button class="d-btn d-btn-sec" onclick="doClearB64()">Clear</button>
+        </div>
+      </div>
+
+      <!-- HMAC DEMO -->
+      <div id="demo-webhook" class="demo-card">
+        <div class="demo-head">
+          <div><div class="demo-title">HMAC-SHA256 Signer</div><div class="demo-sub">Web Crypto API &middot; Webhooks &middot; API auth</div></div>
+          
+        </div>
+        <div class="demo-body">
+          <div><label class="d-label" for="hmac-msg">Message / Payload</label><textarea class="d-input" id="hmac-msg" style="min-height:80px" placeholder="Any text &mdash; e.g. a webhook body or API request"></textarea></div>
+          <div><label class="d-label" for="hmac-key">Secret Key</label><input class="d-input" id="hmac-key" value="my-webhook-secret-key" placeholder="Secret key"></div>
+          <button class="d-btn" onclick="doHMAC()">Sign</button>
+          <div><div class="d-label">Hex Signature</div><div class="d-out ph" id="hmac-hex">Sign the message to view its digest.</div></div>
+          <div id="hmac-b64-row" style="display:none">
+            <div class="d-label">Base64url</div>
+            <div class="d-out" id="hmac-b64" style="min-height:40px"></div>
+          </div>
+          <button class="d-btn d-btn-sec" onclick="doClearHMAC()">Clear</button>
+        </div>
+      </div>
+
+      <!-- JSON FORMATTER DEMO -->
+      <div id="demo-json" class="demo-card">
+        <div class="demo-head">
+          <div><div class="demo-title">JSON Formatter &amp; Validator</div><div class="demo-sub">REST payloads &middot; Pretty-print &middot; Minify</div></div>
+          
+        </div>
+        <div class="demo-body">
+          <div><label class="d-label" for="jsonf-in">Raw JSON</label><textarea class="d-input" id="jsonf-in" style="min-height:130px" placeholder='{"key":"value","arr":[1,2,3]}'></textarea></div>
+          <div class="d-row">
+            <button class="d-btn" onclick="doJSONFormat()">Format</button>
+            <button class="d-btn d-btn-sec" onclick="doJSONMinify()">Minify</button>
+          </div>
+          <div><div class="d-label">Output</div><div class="d-out ph" id="jsonf-out" style="min-height:80px">Choose Format or Minify.</div></div>
+          <div class="d-expiry" id="jsonf-info"></div>
+          <button class="d-btn d-btn-sec" onclick="doClearJSONF()">Clear</button>
+        </div>
+      </div>
+
+      <!-- COUNTRY NORMALIZER DEMO -->
+      <div id="demo-countries" class="demo-card">
+        <div class="demo-head">
+          <div><div class="demo-title">Country codes</div><div class="demo-sub">ISO 3166-1 &middot; Alias lookup &middot; alpha-2 / alpha-3</div></div>
+          
+        </div>
+        <div class="demo-body">
+          <div><label class="d-label" for="cn-input">Country input (alias-friendly)</label><input class="d-inp" id="cn-input" oninput="cnLookup()" placeholder="UAE, United States, Deutschland&#8230;" autocomplete="off"></div>
+          <div id="cn-out" class="d-out ph" style="min-height:60px">Try Deutschland or UAE.</div>
+        </div>
+      </div>
+
+      <!-- IBAN VALIDATOR DEMO -->
+      <div id="demo-iban" class="demo-card">
+        <div class="demo-head">
+          <div><div class="demo-title">IBAN &amp; Country Code Validator</div><div class="demo-sub">ISO 3166-1 normalization &middot; IBAN checksum &middot; length validation</div></div>
+          
+        </div>
+        <div class="demo-body">
+          <div><label class="d-label" for="ib-country">Country</label><input class="d-inp" id="ib-country" value="Germany" placeholder="AE, United Arab Emirates, UAE&#8230;" autocomplete="off"></div>
+          <div><label class="d-label" for="ib-iban">IBAN</label><input class="d-inp" id="ib-iban" value="DE89370400440532013000" placeholder="AE070331234567890123456" autocomplete="off" style="font-family:monospace"></div>
+          <button class="d-btn" onclick="ibValidate()">Validate</button>
+          <div id="ib-out" class="d-out ph" style="min-height:60px">Validate the sample or change the country to test a mismatch.</div>
+        </div>
+      </div>
+
+      <!-- CSV SANITIZER DEMO -->
+      <div id="demo-csv" class="demo-card" style="grid-column:1/-1">
+        <div class="demo-head">
+          <div><div class="demo-title">CSV Sanitizer for Bulk Onboarding</div><div class="demo-sub">Country normalization &middot; ISO output &middot; Tipalti / IBAN / tax compliance</div></div>
+          
+        </div>
+        <div class="demo-body">
+          <div class="d-row">
+            <label class="d-btn d-btn-sec" style="cursor:pointer">
+              Upload CSV <input type="file" id="csv-file" accept=".csv" onchange="csvLoad(this)" >
+            </label>
+            <button class="d-btn d-btn-sec" id="csv-dl-btn" onclick="csvDownload()" disabled>&#8681; Download cleaned CSV</button>
+          </div>
+          <div id="csv-out" class="d-out ph" style="min-height:80px;overflow-x:auto">Upload a CSV with a Country column to preview&#8230;</div>
+        </div>
+      </div>
+
+</div></div></div></section><section id="code">
+  <div class="container">
+    <p class="sec-label">Source code</p>
+    <h2>Integration code examples</h2>
+    <div class="code-tabs-nav" style="margin-top:32px">
+      <button class="code-tab active" aria-pressed="true" onclick="switchCode('c-jwt',this)">JWT / Auth</button>
+      <button class="code-tab" aria-pressed="false" onclick="switchCode('c-saml',this)">SAML / SSO</button>
+      <button class="code-tab" aria-pressed="false" onclick="switchCode('c-api',this)">REST API</button>
+      <button class="code-tab" aria-pressed="false" onclick="switchCode('c-sql',this)">SQL</button>
+      <button class="code-tab" aria-pressed="false" onclick="switchCode('c-xslt',this)">XML / XSLT</button>
+    </div>
+
+    <div id="c-jwt" class="code-panel active">
+      <div class="code-box">
+        <div class="code-hdr"><span class="code-fname">JwtTokenService.cs</span><div class="code-acts"><button class="try-btn" onclick="location.href='#demo-jwt'">Open tool</button><button class="copy-btn" onclick="copyCode('pre-jwt',this)">Copy</button></div></div>
+        <pre id="pre-jwt"><span class="kw">using</span> System;
+<span class="kw">using</span> System.IdentityModel.Tokens.Jwt;
+<span class="kw">using</span> System.Security.Claims;
+<span class="kw">using</span> Microsoft.IdentityModel.Tokens;
+
+<span class="kw">namespace</span> <span class="ty">EnterpriseAuth</span>.Services
+{
+    <span class="kw">public class</span> <span class="ty">JwtTokenService</span>
+    {
+        <span class="kw">private readonly string</span> _secret;
+        <span class="kw">private readonly int</span> _expiryMinutes;
+
+        <span class="kw">public</span> <span class="fn">JwtTokenService</span>(<span class="kw">string</span> secret, <span class="kw">int</span> expiryMinutes = 60)
+        {
+            _secret = secret; _expiryMinutes = expiryMinutes;
+        }
+
+        <span class="cmt">// Generate a signed JWT for an authenticated enterprise user</span>
+        <span class="kw">public string</span> <span class="fn">GenerateToken</span>(<span class="kw">string</span> userId, <span class="kw">string</span> role, <span class="kw">string</span> tenantId)
+        {
+            <span class="kw">var</span> key   = <span class="kw">new</span> <span class="ty">SymmetricSecurityKey</span>(Encoding.UTF8.<span class="fn">GetBytes</span>(_secret));
+            <span class="kw">var</span> creds = <span class="kw">new</span> <span class="ty">SigningCredentials</span>(key, SecurityAlgorithms.HmacSha256);
+            <span class="kw">var</span> claims = <span class="kw">new</span>[] {
+                <span class="kw">new</span> <span class="ty">Claim</span>(JwtRegisteredClaimNames.Sub, userId),
+                <span class="kw">new</span> <span class="ty">Claim</span>(<span class="str">"role"</span>, role),
+                <span class="kw">new</span> <span class="ty">Claim</span>(<span class="str">"tenantId"</span>, tenantId),
+                <span class="kw">new</span> <span class="ty">Claim</span>(JwtRegisteredClaimNames.Jti, Guid.NewGuid().<span class="fn">ToString</span>())
+            };
+            <span class="kw">var</span> token = <span class="kw">new</span> <span class="ty">JwtSecurityToken</span>(
+                issuer: <span class="str">"enterprise-sso"</span>, audience: <span class="str">"enterprise-apps"</span>,
+                claims: claims, expires: DateTime.UtcNow.<span class="fn">AddMinutes</span>(_expiryMinutes),
+                signingCredentials: creds);
+            <span class="kw">return new</span> <span class="ty">JwtSecurityTokenHandler</span>().<span class="fn">WriteToken</span>(token);
+        }
+
+        <span class="cmt">// Validate token and extract principal</span>
+        <span class="kw">public</span> <span class="ty">ClaimsPrincipal</span> <span class="fn">ValidateToken</span>(<span class="kw">string</span> token)
+        {
+            <span class="kw">var</span> key = Encoding.UTF8.<span class="fn">GetBytes</span>(_secret);
+            <span class="kw">return new</span> <span class="ty">JwtSecurityTokenHandler</span>().<span class="fn">ValidateToken</span>(token,
+                <span class="kw">new</span> <span class="ty">TokenValidationParameters</span> {
+                    ValidateIssuerSigningKey = <span class="kw">true</span>,
+                    IssuerSigningKey = <span class="kw">new</span> <span class="ty">SymmetricSecurityKey</span>(key),
+                    ValidIssuer = <span class="str">"enterprise-sso"</span>, ValidAudience = <span class="str">"enterprise-apps"</span>,
+                    ClockSkew = TimeSpan.<span class="fn">FromSeconds</span>(<span class="num">30</span>)
+                }, <span class="kw">out</span> _);
+        }
+    }
+}</pre>
+      </div>
+    </div>
+
+    <div id="c-saml" class="code-panel">
+      <div class="code-box">
+        <div class="code-hdr"><span class="code-fname">SamlAssertionParser.cs</span><div class="code-acts"><button class="try-btn" onclick="location.href='#demo-saml'">Open tool</button><button class="copy-btn" onclick="copyCode('pre-saml',this)">Copy</button></div></div>
+        <pre id="pre-saml"><span class="kw">using</span> System.Xml;
+<span class="kw">using</span> System.Security.Cryptography.X509Certificates;
+<span class="kw">using</span> System.Security.Cryptography.Xml;
+
+<span class="kw">namespace</span> <span class="ty">EnterpriseAuth</span>.Saml
+{
+    <span class="cmt">/// Validates a SAML 2.0 Response from Okta / Ping Identity IdPs.</span>
+    <span class="kw">public class</span> <span class="ty">SamlAssertionParser</span>
+    {
+        <span class="kw">private readonly</span> <span class="ty">X509Certificate2</span> _idpCert;
+
+        <span class="kw">public</span> <span class="fn">SamlAssertionParser</span>(<span class="kw">string</span> certBase64)
+            => _idpCert = <span class="kw">new</span> <span class="ty">X509Certificate2</span>(Convert.<span class="fn">FromBase64String</span>(certBase64));
+
+        <span class="kw">public</span> <span class="ty">SamlUser</span> <span class="fn">Parse</span>(<span class="kw">string</span> samlResponseBase64)
+        {
+            <span class="kw">var</span> xml = <span class="kw">new</span> <span class="ty">XmlDocument</span> { PreserveWhitespace = <span class="kw">true</span> };
+            xml.<span class="fn">LoadXml</span>(Encoding.UTF8.<span class="fn">GetString</span>(Convert.<span class="fn">FromBase64String</span>(samlResponseBase64)));
+            <span class="fn">ValidateSignature</span>(xml);
+            <span class="kw">var</span> ns = <span class="kw">new</span> <span class="ty">XmlNamespaceManager</span>(xml.NameTable);
+            ns.<span class="fn">AddNamespace</span>(<span class="str">"saml"</span>, <span class="str">"urn:oasis:names:tc:SAML:2.0:assertion"</span>);
+            <span class="kw">return new</span> <span class="ty">SamlUser</span> {
+                NameId   = xml.<span class="fn">SelectSingleNode</span>(<span class="str">"//saml:NameID"</span>, ns)?.InnerText,
+                Email    = <span class="fn">GetAttribute</span>(xml, ns, <span class="str">"email"</span>),
+                Role     = <span class="fn">GetAttribute</span>(xml, ns, <span class="str">"role"</span>),
+                TenantId = <span class="fn">GetAttribute</span>(xml, ns, <span class="str">"tenantId"</span>)
+            };
+        }
+
+        <span class="kw">private void</span> <span class="fn">ValidateSignature</span>(<span class="ty">XmlDocument</span> doc)
+        {
+            <span class="kw">var</span> signed = <span class="kw">new</span> <span class="ty">SignedXml</span>(doc);
+            signed.<span class="fn">LoadXml</span>(doc.<span class="fn">GetElementsByTagName</span>(<span class="str">"Signature"</span>)[<span class="num">0</span>] <span class="kw">as</span> <span class="ty">XmlElement</span>);
+            <span class="kw">if</span> (!signed.<span class="fn">CheckSignature</span>(_idpCert, <span class="kw">true</span>))
+                <span class="kw">throw new</span> <span class="ty">SecurityException</span>(<span class="str">"Invalid SAML signature"</span>);
+        }
+
+        <span class="kw">private string</span> <span class="fn">GetAttribute</span>(<span class="ty">XmlDocument</span> d, <span class="ty">XmlNamespaceManager</span> ns, <span class="kw">string</span> name)
+            => d.<span class="fn">SelectSingleNode</span>($<span class="str">"//saml:Attribute[@Name='{name}']/saml:AttributeValue"</span>, ns)?.InnerText;
+    }
+}</pre>
+      </div>
+    </div>
+
+    <div id="c-api" class="code-panel">
+      <div class="code-box">
+        <div class="code-hdr"><span class="code-fname">DocuSignClient.cs</span><div class="code-acts"><button class="copy-btn" onclick="copyCode('pre-api',this)">Copy</button></div></div>
+        <pre id="pre-api"><span class="kw">namespace</span> <span class="ty">EnterpriseIntegrations</span>.DocuSign
+{
+    <span class="cmt">/// Lightweight DocuSign REST v2.1 client with JWT auth + exponential-backoff retries.</span>
+    <span class="kw">public class</span> <span class="ty">DocuSignClient</span>
+    {
+        <span class="kw">private readonly</span> <span class="ty">HttpClient</span> _http;
+        <span class="kw">private readonly string</span> _baseUrl;
+        <span class="kw">private</span> <span class="ty">JwtTokenService</span> _tokenSvc;
+
+        <span class="kw">public</span> <span class="fn">DocuSignClient</span>(<span class="kw">string</span> accountId, <span class="kw">string</span> jwtSecret)
+        {
+            _http     = <span class="kw">new</span> <span class="ty">HttpClient</span>();
+            _baseUrl  = $<span class="str">"https://na4.docusign.net/restapi/v2.1/accounts/{accountId}"</span>;
+            _tokenSvc = <span class="kw">new</span> <span class="ty">JwtTokenService</span>(jwtSecret);
+        }
+
+        <span class="kw">public async</span> <span class="ty">Task</span>&lt;<span class="kw">string</span>&gt; <span class="fn">SendEnvelopeAsync</span>(
+            <span class="kw">string</span> recipientEmail, <span class="kw">string</span> recipientName, <span class="kw">byte</span>[] doc, <span class="kw">string</span> docName)
+        {
+            <span class="kw">var</span> token = _tokenSvc.<span class="fn">GenerateToken</span>(<span class="str">"integration-user"</span>, <span class="str">"sender"</span>, <span class="str">"default"</span>);
+            _http.DefaultRequestHeaders.Authorization =
+                <span class="kw">new</span> AuthenticationHeaderValue(<span class="str">"Bearer"</span>, token);
+
+            <span class="kw">var</span> payload = <span class="kw">new</span> {
+                emailSubject = <span class="str">"Please sign this document"</span>, status = <span class="str">"sent"</span>,
+                documents = <span class="kw">new</span>[] { <span class="kw">new</span> { documentBase64 = Convert.<span class="fn">ToBase64String</span>(doc),
+                    name = docName, documentId = <span class="str">"1"</span> } },
+                recipients = <span class="kw">new</span> { signers = <span class="kw">new</span>[] { <span class="kw">new</span> {
+                    email = recipientEmail, name = recipientName, recipientId = <span class="str">"1"</span>,
+                    tabs = <span class="kw">new</span> { signHereTabs = <span class="kw">new</span>[] { <span class="kw">new</span> {
+                        anchorString = <span class="str">"/sig1/"</span>, anchorUnits = <span class="str">"pixels"</span> }} }
+                }}}
+            };
+            <span class="kw">return await</span> <span class="fn">PostWithRetryAsync</span>($<span class="str">"{_baseUrl}/envelopes"</span>, JsonSerializer.<span class="fn">Serialize</span>(payload));
+        }
+
+        <span class="kw">private async</span> <span class="ty">Task</span>&lt;<span class="kw">string</span>&gt; <span class="fn">PostWithRetryAsync</span>(<span class="kw">string</span> url, <span class="kw">string</span> json, <span class="kw">int</span> max = <span class="num">3</span>)
+        {
+            <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; max; i++) {
+                <span class="kw">var</span> r = <span class="kw">await</span> _http.<span class="fn">PostAsync</span>(url, <span class="kw">new</span> <span class="ty">StringContent</span>(json, Encoding.UTF8, <span class="str">"application/json"</span>));
+                <span class="kw">if</span> (r.IsSuccessStatusCode) <span class="kw">return await</span> r.Content.<span class="fn">ReadAsStringAsync</span>();
+                <span class="kw">if</span> (i == max - <span class="num">1</span>) r.<span class="fn">EnsureSuccessStatusCode</span>();
+                <span class="kw">await</span> Task.<span class="fn">Delay</span>(<span class="num">500</span> * (<span class="kw">int</span>)Math.<span class="fn">Pow</span>(<span class="num">2</span>, i));
+            }
+            <span class="kw">return null</span>;
+        }
+    }
+}</pre>
+      </div>
+    </div>
+
+    <div id="c-sql" class="code-panel">
+      <div class="code-box">
+        <div class="code-hdr"><span class="code-fname">onboarding_audit.sql</span><div class="code-acts"><button class="copy-btn" onclick="copyCode('pre-sql',this)">Copy</button></div></div>
+        <pre id="pre-sql"><span class="cmt">-- Onboarding progress report per enterprise customer
+-- Tracks milestones: kickoff &rarr; UAT &rarr; go-live</span>
+
+<span class="kw">WITH</span> MilestoneProgress <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> c.CustomerID, c.CompanyName, c.ContractValue, c.AssignedManager,
+           m.MilestoneName, m.PlannedDate, m.CompletedDate,
+           <span class="kw">CASE</span>
+               <span class="kw">WHEN</span> m.CompletedDate <span class="kw">IS NOT NULL THEN</span> <span class="str">'Completed'</span>
+               <span class="kw">WHEN</span> m.PlannedDate &lt; <span class="fn">GETDATE</span>()    <span class="kw">THEN</span> <span class="str">'Overdue'</span>
+               <span class="kw">ELSE</span> <span class="str">'Pending'</span>
+           <span class="kw">END AS</span> Status,
+           <span class="fn">DATEDIFF</span>(<span class="kw">day</span>, m.PlannedDate, <span class="fn">ISNULL</span>(m.CompletedDate, <span class="fn">GETDATE</span>())) <span class="kw">AS</span> SlippageDays
+    <span class="kw">FROM</span> Customers c
+    <span class="kw">INNER JOIN</span> OnboardingMilestones m <span class="kw">ON</span> c.CustomerID = m.CustomerID
+    <span class="kw">WHERE</span> c.Status = <span class="str">'Active'</span>
+),
+Summary <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> CustomerID, CompanyName, ContractValue, AssignedManager,
+           <span class="fn">COUNT</span>(*) <span class="kw">AS</span> TotalMilestones,
+           <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Status = <span class="str">'Completed'</span> <span class="kw">THEN</span> <span class="num">1</span> <span class="kw">ELSE</span> <span class="num">0</span> <span class="kw">END</span>) <span class="kw">AS</span> CompletedCount,
+           <span class="fn">MAX</span>(<span class="kw">CASE WHEN</span> Status = <span class="str">'Overdue'</span> <span class="kw">THEN</span> SlippageDays <span class="kw">ELSE</span> <span class="num">0</span> <span class="kw">END</span>) <span class="kw">AS</span> MaxSlippage
+    <span class="kw">FROM</span> MilestoneProgress
+    <span class="kw">GROUP BY</span> CustomerID, CompanyName, ContractValue, AssignedManager
+)
+<span class="kw">SELECT</span> CompanyName, AssignedManager,
+       <span class="fn">FORMAT</span>(ContractValue, <span class="str">'C0'</span>) <span class="kw">AS</span> ContractValue,
+       <span class="fn">CONCAT</span>(CompletedCount, <span class="str">' / '</span>, TotalMilestones) <span class="kw">AS</span> MilestoneProgress,
+       <span class="fn">CAST</span>(CompletedCount * <span class="num">100.0</span> / TotalMilestones <span class="kw">AS</span> <span class="ty">INT</span>) <span class="kw">AS</span> PctComplete,
+       MaxSlippage <span class="kw">AS</span> MaxSlippageDays
+<span class="kw">FROM</span> Summary
+<span class="kw">ORDER BY</span> ContractValue <span class="kw">DESC</span>, PctComplete <span class="kw">ASC</span>;</pre>
+      </div>
+    </div>
+
+    <div id="c-xslt" class="code-panel">
+      <div class="code-box">
+        <div class="code-hdr"><span class="code-fname">contract_transform.xslt</span><div class="code-acts"><button class="try-btn" onclick="location.href='#demo-contracts'">Open tool</button><button class="copy-btn" onclick="copyCode('pre-xslt',this)">Copy</button></div></div>
+        <pre id="pre-xslt"><span class="cmt">&lt;!-- Transforms enterprise contract XML into a signature-ready HTML doc --&gt;</span>
+<span class="kw">&lt;xsl:stylesheet</span> <span class="fn">version</span>=<span class="str">"1.0"</span>
+    <span class="fn">xmlns:xsl</span>=<span class="str">"http://www.w3.org/1999/XSL/Transform"</span>
+    <span class="fn">xmlns:ct</span>=<span class="str">"urn:enterprise:contract:v1"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;xsl:output</span> <span class="fn">method</span>=<span class="str">"html"</span> <span class="fn">indent</span>=<span class="str">"yes"</span><span class="kw">/&gt;</span>
+  <span class="kw">&lt;xsl:template</span> <span class="fn">match</span>=<span class="str">"/ct:Contract"</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;html&gt;&lt;body</span> <span class="fn">style</span>=<span class="str">"font-family:Arial;max-width:720px"</span><span class="kw">&gt;</span>
+      <span class="kw">&lt;h1&gt;&lt;xsl:value-of</span> <span class="fn">select</span>=<span class="str">"ct:Header/ct:Title"</span><span class="kw">/&gt;&lt;/h1&gt;</span>
+      <span class="kw">&lt;table</span> <span class="fn">border</span>=<span class="str">"1"</span> <span class="fn">cellpadding</span>=<span class="str">"6"</span><span class="kw">&gt;</span>
+        <span class="kw">&lt;tr&gt;&lt;th&gt;</span>Party<span class="kw">&lt;/th&gt;&lt;th&gt;</span>Role<span class="kw">&lt;/th&gt;&lt;th&gt;</span>Email<span class="kw">&lt;/th&gt;&lt;/tr&gt;</span>
+        <span class="kw">&lt;xsl:for-each</span> <span class="fn">select</span>=<span class="str">"ct:Parties/ct:Party"</span><span class="kw">&gt;</span>
+          <span class="kw">&lt;tr&gt;</span>
+            <span class="kw">&lt;td&gt;&lt;xsl:value-of</span> <span class="fn">select</span>=<span class="str">"ct:Name"</span><span class="kw">/&gt;&lt;/td&gt;</span>
+            <span class="kw">&lt;td&gt;&lt;xsl:value-of</span> <span class="fn">select</span>=<span class="str">"ct:Role"</span><span class="kw">/&gt;&lt;/td&gt;</span>
+            <span class="kw">&lt;td&gt;&lt;xsl:value-of</span> <span class="fn">select</span>=<span class="str">"ct:Email"</span><span class="kw">/&gt;&lt;/td&gt;</span>
+          <span class="kw">&lt;/tr&gt;</span>
+        <span class="kw">&lt;/xsl:for-each&gt;</span>
+      <span class="kw">&lt;/table&gt;</span>
+      <span class="kw">&lt;xsl:for-each</span> <span class="fn">select</span>=<span class="str">"ct:Clauses/ct:Clause"</span><span class="kw">&gt;</span>
+        <span class="kw">&lt;h3&gt;&lt;xsl:value-of</span> <span class="fn">select</span>=<span class="str">"@number"</span><span class="kw">/&gt;</span>. <span class="kw">&lt;xsl:value-of</span> <span class="fn">select</span>=<span class="str">"ct:Title"</span><span class="kw">/&gt;&lt;/h3&gt;</span>
+        <span class="kw">&lt;p&gt;&lt;xsl:value-of</span> <span class="fn">select</span>=<span class="str">"ct:Body"</span><span class="kw">/&gt;&lt;/p&gt;</span>
+      <span class="kw">&lt;/xsl:for-each&gt;</span>
+      <span class="cmt">&lt;!-- Anchor tag picked up by DocuSign tab detection --&gt;</span>
+      <span class="kw">&lt;p&gt;</span>Signature: <span class="kw">&lt;span</span> <span class="fn">style</span>=<span class="str">"color:white"</span><span class="kw">&gt;</span>/sig1/<span class="kw">&lt;/span&gt;&lt;/p&gt;</span>
+    <span class="kw">&lt;/body&gt;&lt;/html&gt;</span>
+  <span class="kw">&lt;/xsl:template&gt;</span>
+<span class="kw">&lt;/xsl:stylesheet&gt;</span></pre>
+      </div>
+    </div>
+  </div>
+</section></main><footer id="contact"><div class="container">
+<strong>Ofer Sadeh Man</strong><p>Senior Implementation Manager · Kiryat Ono, Israel</p>
+<div class="links"><a href="mailto:ofer.man.om@gmail.com">ofer.man.om@gmail.com</a><a href="https://www.linkedin.com/in/ofer-sadeh-man/">LinkedIn</a><a href="mailto:ofer.man.om@gmail.com?subject=CV%20request">Request CV</a><a href="https://github.com/ofermanom-hub/enterprise-implementations">GitHub</a></div></div></footer><script src="lib/leaflet.js"></script><script src="lib/leaflet.draw.js"></script>
+<script>
+window.addEventListener('scroll',function(){
+  document.getElementById('main-nav').classList.toggle('scrolled',window.scrollY>10);
+});
+function toggleNav(){
+  var links=document.getElementById('nav-links');
+  links.classList.toggle('open');
+}
+document.addEventListener('click',function(e){
+  var nav=document.getElementById('main-nav');
+  if(!nav.contains(e.target)) document.getElementById('nav-links').classList.remove('open');
+});
+document.querySelectorAll('#nav-links a').forEach(function(a){
+  a.addEventListener('click',function(){document.getElementById('nav-links').classList.remove('open');});
+});
+
+function switchCode(id,btn){
+  document.querySelectorAll('.code-panel').forEach(function(p){p.classList.remove('active')});
+  document.querySelectorAll('.code-tab').forEach(function(t){t.classList.remove('active');t.setAttribute('aria-pressed','false')});
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');btn.setAttribute('aria-pressed','true');
+}
+function copyCode(id,btn){
+  navigator.clipboard.writeText(document.getElementById(id).innerText).then(function(){
+    var orig=btn.textContent; btn.textContent='Copied!';
+    setTimeout(function(){btn.textContent=orig},1500);
+  });
+}
+
+// Escape HTML to prevent XSS when inserting user-derived content into innerHTML
+function escHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// JWT
+var _jwtData=null,_timerID=null;
+function b64url(data){
+  var b64;
+  if(data instanceof ArrayBuffer){b64=btoa(String.fromCharCode.apply(null,new Uint8Array(data)));}
+  else{b64=btoa(unescape(encodeURIComponent(JSON.stringify(data))));}
+  return b64.replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+}
+function uuid(){
+  return([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,function(c){
+    return(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16);
+  });
+}
+async function doGenerateJWT(){
+  var uid=document.getElementById('jwt-uid').value||'user';
+  var role=document.getElementById('jwt-role').value||'admin';
+  var tenant=document.getElementById('jwt-tenant').value||'default';
+  var secret=document.getElementById('jwt-secret').value||'secret';
+  var inputExp=document.getElementById('jwt-exp');
+  if(!inputExp.value||!inputExp.checkValidity()){doClearJWT();document.getElementById('jwt-out').textContent='Enter a valid expiry in minutes.';return;}
+  var expMin=Number(inputExp.value);
+  var now=Math.floor(Date.now()/1000);
+  var header={alg:'HS256',typ:'JWT'};
+  var payload={sub:uid,role:role,tenantId:tenant,iss:'enterprise-sso',aud:'enterprise-apps',iat:now,exp:now+expMin*60,jti:uuid()};
+  var signingInput=b64url(header)+'.'+b64url(payload);
+  var key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  var sig=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(signingInput));
+  var token=signingInput+'.'+b64url(sig);
+  var out=document.getElementById('jwt-out');
+  out.classList.remove('ph'); out.textContent=token;
+  _jwtData={header:header,payload:payload,token:token};
+  document.getElementById('jwt-panel').style.display='block';
+  showJwtTab('header',document.querySelector('.json-tab'));
+  startTimer(payload.exp);
+}
+function showJwtTab(tab,btn){
+  document.querySelectorAll('.json-tab').forEach(function(t){t.classList.remove('active');t.setAttribute('aria-pressed','false')});
+  if(btn){btn.classList.add('active');btn.setAttribute('aria-pressed','true');}
+  if(!_jwtData)return;
+  var obj=tab==='header'?_jwtData.header:_jwtData.payload;
+  document.getElementById('jwt-json').innerHTML=hlJSON(obj);
+}
+function hlJSON(obj){
+  var s=JSON.stringify(obj,null,2).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return s
+    .replace(/"([^"]+)":/g,'<span class="jk">"$1"</span>:')
+    .replace(/: "([^"]*)"/g,': <span class="jv">"$1"</span>')
+    .replace(/: (-?\d+(\.\d+)?)/g,': <span class="jn">$1</span>');
+}
+function startTimer(exp){
+  clearInterval(_timerID);
+  var el=document.getElementById('jwt-timer');
+  function tick(){
+    var rem=exp-Math.floor(Date.now()/1000);
+    if(rem>0){el.textContent='Expires in '+Math.floor(rem/60)+'m '+(rem%60)+'s';el.className='d-expiry ok';}
+    else{el.textContent='Token expired';el.className='d-expiry bad';clearInterval(_timerID);}
+  }
+  tick(); _timerID=setInterval(tick,1000);
+}
+function doCopyJWT(btn){
+  if(!_jwtData)return;
+  navigator.clipboard.writeText(_jwtData.token).then(function(){
+    var orig=btn.textContent; btn.textContent='Copied!';
+    setTimeout(function(){btn.textContent=orig},1500);
+  });
+}
+function doClearJWT(){
+  document.getElementById('jwt-out').textContent='Generate a token to inspect its claims.';
+  document.getElementById('jwt-out').classList.add('ph');
+  document.getElementById('jwt-panel').style.display='none';
+  document.getElementById('jwt-timer').textContent='';
+  clearInterval(_timerID); _jwtData=null;
+}
+
+// SAML
+var SAML_XML='<?xml version="1.0" encoding="UTF-8"?>\n<samlp:Response xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol"\n    xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion"\n    ID="_response001" Version="2.0" IssueInstant="2024-01-15T10:30:00Z">\n  <saml:Issuer>https://acme.okta.com/app/saml</saml:Issuer>\n  <samlp:Status>\n    <samlp:StatusCode Value="urn:oasis:names:tc:SAML:2.0:status:Success"/>\n  </samlp:Status>\n  <saml:Assertion ID="_assertion001" Version="2.0" IssueInstant="2024-01-15T10:30:00Z">\n    <saml:Issuer>https://acme.okta.com/app/saml</saml:Issuer>\n    <saml:Subject>\n      <saml:NameID Format="urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress">john.doe@acme.com</saml:NameID>\n    </saml:Subject>\n    <saml:Conditions NotBefore="2024-01-15T10:25:00Z" NotOnOrAfter="2027-01-15T10:35:00Z">\n      <saml:AudienceRestriction>\n        <saml:Audience>enterprise-apps</saml:Audience>\n      </saml:AudienceRestriction>\n    </saml:Conditions>\n    <saml:AttributeStatement>\n      <saml:Attribute Name="email">\n        <saml:AttributeValue>john.doe@acme.com</saml:AttributeValue>\n      </saml:Attribute>\n      <saml:Attribute Name="role">\n        <saml:AttributeValue>admin</saml:AttributeValue>\n      </saml:Attribute>\n      <saml:Attribute Name="tenantId">\n        <saml:AttributeValue>acme-corp-001</saml:AttributeValue>\n      </saml:Attribute>\n    </saml:AttributeStatement>\n  </saml:Assertion>\n</samlp:Response>';
+document.getElementById('saml-in').value=SAML_XML;
+
+function doParseSAML(){
+  var xml=document.getElementById('saml-in').value;
+  var errEl=document.getElementById('saml-err');
+  var fieldsEl=document.getElementById('saml-fields');
+  var parser=new DOMParser();
+  var doc=parser.parseFromString(xml,'text/xml');
+  if(doc.querySelector('parsererror')){
+    errEl.textContent='XML parse error — check your input';
+    errEl.classList.remove('ph'); errEl.style.display='block';
+    fieldsEl.style.display='none'; return;
+  }
+  errEl.style.display='none';
+  var SAML='urn:oasis:names:tc:SAML:2.0:assertion';
+  var SAMLP='urn:oasis:names:tc:SAML:2.0:protocol';
+  function ns(p){return p==='saml'?SAML:p==='samlp'?SAMLP:null;}
+  function xstr(expr){try{return doc.evaluate(expr,doc,ns,XPathResult.STRING_TYPE,null).stringValue.trim();}catch(e){return '';}}
+  function attr(name){return xstr("//saml:Attribute[@Name='"+name+"']/saml:AttributeValue");}
+  var fields=[
+    ['NameID',xstr('//saml:NameID')],
+    ['email',attr('email')],['role',attr('role')],['tenantId',attr('tenantId')],
+    ['issuer',xstr('//saml:Issuer')],['audience',xstr('//saml:Audience')],
+    ['notBefore',xstr('//@NotBefore')],['notOnOrAfter',xstr('//@NotOnOrAfter')]
+  ];
+  // Use escHtml to prevent XSS from crafted XML attribute values
+  document.getElementById('saml-attrs').innerHTML=fields.map(function(f){
+    return '<div class="d-field"><span class="d-fk">'+escHtml(f[0])+':</span><span class="d-fv">'+escHtml(f[1]||'(not found)')+'</span></div>';
+  }).join('');
+  var exp=xstr('//@NotOnOrAfter');
+  var valid=exp&&new Date(exp)>new Date();
+  var sb=document.getElementById('saml-status');
+  sb.textContent=valid?'Expiry check passed • signature not verified':'Expired or missing timestamp';
+  sb.className='v-badge '+(valid?'ok':'bad');
+  fieldsEl.style.display='block';
+}
+
+// XSLT
+var XSLT_TEXT='<?xml version="1.0" encoding="UTF-8"?><xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ct="urn:enterprise:contract:v1"><xsl:output method="xml" indent="yes"/><xsl:template match="/ct:Contract"><div style="font-family:Arial,sans-serif;max-width:720px;color:#1a1f2e;padding:4px"><h2 style="font-size:18px;color:#0F6E56;border-bottom:2px solid #0F6E56;padding-bottom:8px;margin-bottom:14px"><xsl:value-of select="ct:Header/ct:Title"/></h2><h4 style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#64748b;margin-bottom:6px">Parties</h4><table style="width:100%;border-collapse:collapse;margin-bottom:16px;font-size:12px"><tr style="background:#f8fafb"><th style="border:1px solid #e2e8f0;padding:7px 10px;text-align:left">Party</th><th style="border:1px solid #e2e8f0;padding:7px 10px;text-align:left">Role</th><th style="border:1px solid #e2e8f0;padding:7px 10px;text-align:left">Email</th></tr><xsl:for-each select="ct:Parties/ct:Party"><tr><td style="border:1px solid #e2e8f0;padding:7px 10px"><xsl:value-of select="ct:Name"/></td><td style="border:1px solid #e2e8f0;padding:7px 10px"><xsl:value-of select="ct:Role"/></td><td style="border:1px solid #e2e8f0;padding:7px 10px"><xsl:value-of select="ct:Email"/></td></tr></xsl:for-each></table><h4 style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#64748b;margin-bottom:10px">Clauses</h4><xsl:for-each select="ct:Clauses/ct:Clause"><div style="margin-bottom:12px"><h5 style="font-size:13px;font-weight:600;margin-bottom:3px"><xsl:value-of select="@number"/>. <xsl:value-of select="ct:Title"/></h5><p style="font-size:12px;color:#64748b;margin:0;line-height:1.6"><xsl:value-of select="ct:Body"/></p></div></xsl:for-each><div style="margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b">Signature: <span style="color:white;background:white">/sig1/</span><span style="color:#94a3b8;font-size:10px;margin-left:6px">(DocuSign anchor)</span></div></div></xsl:template></xsl:stylesheet>';
+
+var CONTRACT_XML='<?xml version="1.0" encoding="UTF-8"?>\n<ct:Contract xmlns:ct="urn:enterprise:contract:v1">\n  <ct:Header>\n    <ct:Title>Enterprise SaaS Implementation Agreement</ct:Title>\n  </ct:Header>\n  <ct:Parties>\n    <ct:Party>\n      <ct:Name>Acme Corporation</ct:Name>\n      <ct:Role>Customer</ct:Role>\n      <ct:Email>legal@acme.com</ct:Email>\n    </ct:Party>\n    <ct:Party>\n      <ct:Name>Tipalti Inc.</ct:Name>\n      <ct:Role>Vendor</ct:Role>\n      <ct:Email>contracts@tipalti.com</ct:Email>\n    </ct:Party>\n  </ct:Parties>\n  <ct:Clauses>\n    <ct:Clause number="1">\n      <ct:Title>Scope of Services</ct:Title>\n      <ct:Body>Vendor shall provide automated payment solutions including onboarding, configuration, and integration support as detailed in the Statement of Work.</ct:Body>\n    </ct:Clause>\n    <ct:Clause number="2">\n      <ct:Title>Implementation Timeline</ct:Title>\n      <ct:Body>Implementation shall be completed within 90 days of contract execution, subject to customer cooperation and timely provision of required access.</ct:Body>\n    </ct:Clause>\n    <ct:Clause number="3">\n      <ct:Title>Confidentiality</ct:Title>\n      <ct:Body>Both parties agree to maintain strict confidentiality of all proprietary information shared during the implementation process.</ct:Body>\n    </ct:Clause>\n  </ct:Clauses>\n</ct:Contract>';
+document.getElementById('xslt-in').value=CONTRACT_XML;
+
+var _xsltResult=null;
+function doTransformXSLT(){
+  _xsltResult=null;var xmlText=document.getElementById('xslt-in').value;
+  var wrap=document.getElementById('xslt-wrap');
+  var out=document.getElementById('xslt-out');
+  try{
+    var parser=new DOMParser();
+    var xmlDoc=parser.parseFromString(xmlText,'text/xml');
+    var xsltDoc=parser.parseFromString(XSLT_TEXT,'text/xml');
+    if(xmlDoc.querySelector('parsererror'))throw new Error('Invalid XML input');
+    if(xsltDoc.querySelector('parsererror'))throw new Error('XSLT parse error');
+    if(xmlDoc.documentElement.localName!=='Contract'||xmlDoc.documentElement.namespaceURI!=='urn:enterprise:contract:v1')throw new Error('Expected a contract in the sample namespace');
+    if(typeof XSLTProcessor==='undefined'){
+      const list=(node,key)=>Array.from(node.getElementsByTagNameNS('urn:enterprise:contract:v1',key));
+      const v=(node,key)=>escHtml(list(node,key)[0]?.textContent||'');
+      var serial='<h2>'+v(xmlDoc,'Title')+'</h2><h3>Parties</h3>'+list(xmlDoc,'Party').map(p=>'<p>'+v(p,'Name')+' · '+v(p,'Role')+' · '+v(p,'Email')+'</p>').join('')+'<h3>Clauses</h3>'+list(xmlDoc,'Clause').map(p=>'<h4>'+v(p,'Title')+'</h4><p>'+v(p,'Body')+'</p>').join('')+'<small>Contract preview · DOM fallback</small>';
+    }else{
+    var proc=new XSLTProcessor();
+    proc.importStylesheet(xsltDoc);
+    var result=proc.transformToDocument(xmlDoc);
+    var serial=new XMLSerializer().serializeToString(result);}
+    _xsltResult=serial;
+    wrap.style.display='block';
+    // Render inside a sandboxed iframe — prevents script execution in transformed output
+    out.innerHTML='';
+    var frame=document.createElement('iframe');
+    frame.setAttribute('sandbox','allow-same-origin');
+    frame.style.cssText='width:100%;border:none;border-radius:6px;min-height:80px;max-height:220px;display:block;background:#fff';
+    out.appendChild(frame);
+    frame.srcdoc=serial;
+    frame.addEventListener('load',function(){
+      try{
+        var h=frame.contentDocument.documentElement.scrollHeight||frame.contentDocument.body.scrollHeight;
+        frame.style.height=Math.min(Math.max(h+10,80),220)+'px';
+      }catch(e){}
+    });
+  }catch(e){
+    wrap.style.display='block';
+    out.innerHTML='';
+    var errSpan=document.createElement('span');
+    errSpan.style.cssText='color:#f1948a;font-family:var(--mono,monospace);font-size:11px;padding:12px;display:block';
+    errSpan.textContent='Error: '+e.message;
+    out.appendChild(errSpan);
+  }
+}
+function doDownloadXSLT(){
+  if(!_xsltResult)return;
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([_xsltResult],{type:'text/html'}));
+  a.download='contract.html'; a.click();
+}
+
+// BASE64
+function doB64Encode(){
+  var input=document.getElementById('b64-in').value;
+  if(!input)return;
+  try{
+    var out=btoa(unescape(encodeURIComponent(input)));
+    setB64Out(out,'Encoded: '+input.length+' chars → '+out.length+' base64 chars');
+  }catch(e){setB64Out('Error: '+e.message,'');}
+}
+function doB64Decode(){
+  var input=document.getElementById('b64-in').value.trim();
+  if(!input)return;
+  try{
+    var out=decodeURIComponent(escape(atob(input)));
+    setB64Out(out,'Decoded: '+input.length+' base64 chars → '+out.length+' chars');
+  }catch(e){setB64Out('Error: invalid base64 — check input','');}
+}
+function setB64Out(text,info){
+  var el=document.getElementById('b64-out');
+  el.textContent=text;
+  el.classList.remove('ph');
+  document.getElementById('b64-info').textContent=info;
+}
+function doClearB64(){
+  document.getElementById('b64-in').value='';
+  var el=document.getElementById('b64-out');
+  el.textContent='Choose Encode or Decode.';
+  el.classList.add('ph');
+  document.getElementById('b64-info').textContent='';
+}
+
+// HMAC-SHA256
+async function doHMAC(){
+  document.getElementById('hmac-b64-row').style.display='none';var msg=document.getElementById('hmac-msg').value;
+  var key=document.getElementById('hmac-key').value||'secret';
+  var hexEl=document.getElementById('hmac-hex');
+  if(!msg){hexEl.textContent='Enter a message first';hexEl.classList.remove('ph');return;}
+  try{
+    var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+    var sig=await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(msg));
+    var bytes=new Uint8Array(sig);
+    var hex=Array.from(bytes).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+    var b64=btoa(String.fromCharCode.apply(null,bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+    hexEl.textContent=hex;
+    hexEl.classList.remove('ph');
+    document.getElementById('hmac-b64').textContent=b64;
+    document.getElementById('hmac-b64-row').style.display='block';
+  }catch(e){
+    hexEl.textContent='Error: '+e.message;
+    hexEl.classList.remove('ph');
+  }
+}
+function doClearHMAC(){
+  document.getElementById('hmac-msg').value='';
+  var el=document.getElementById('hmac-hex');
+  el.textContent='Sign the message to view its digest.';
+  el.classList.add('ph');
+  document.getElementById('hmac-b64-row').style.display='none';
+}
+
+// JSON FORMATTER
+function doJSONFormat(){
+  var input=document.getElementById('jsonf-in').value.trim();
+  if(!input)return;
+  var infoEl=document.getElementById('jsonf-info');
+  var outEl=document.getElementById('jsonf-out');
+  try{
+    var parsed=JSON.parse(input);
+    var formatted=JSON.stringify(parsed,null,2);
+    outEl.textContent=formatted;
+    outEl.classList.remove('ph');
+    var keyCount=(JSON.stringify(parsed).match(/"[^"]*"\s*:/g)||[]).length;
+    infoEl.textContent='✓ Valid JSON · '+keyCount+' keys · '+formatted.length+' chars formatted';
+    infoEl.className='d-expiry ok';
+  }catch(e){
+    outEl.textContent='Error: '+e.message;
+    outEl.classList.remove('ph');
+    infoEl.textContent='✗ Invalid JSON';
+    infoEl.className='d-expiry bad';
+  }
+}
+function doJSONMinify(){
+  var input=document.getElementById('jsonf-in').value.trim();
+  if(!input)return;
+  var infoEl=document.getElementById('jsonf-info');
+  var outEl=document.getElementById('jsonf-out');
+  try{
+    var minified=JSON.stringify(JSON.parse(input));
+    outEl.textContent=minified;
+    outEl.classList.remove('ph');
+    infoEl.textContent='✓ Minified · '+minified.length+' chars';
+    infoEl.className='d-expiry ok';
+  }catch(e){
+    outEl.textContent='Error: '+e.message;
+    outEl.classList.remove('ph');
+    infoEl.textContent='✗ Invalid JSON';
+    infoEl.className='d-expiry bad';
+  }
+}
+function doClearJSONF(){
+  document.getElementById('jsonf-in').value='';
+  var el=document.getElementById('jsonf-out');
+  el.textContent='Choose Format or Minify.';
+  el.classList.add('ph');
+  var infoEl=document.getElementById('jsonf-info');
+  infoEl.textContent='';
+  infoEl.className='d-expiry';
+}
+
+// Country Normalizer / IBAN Validator / CSV Sanitizer — shared utilities
+var countryMap=(function(){
+  var m=Object.create(null);
+  function add(a2,a3,name){
+    var aliases=Array.prototype.slice.call(arguments,3);
+    var entry={a2:a2,a3:a3,name:name};
+    [a2.toLowerCase(),a3.toLowerCase(),name.toLowerCase()].concat(aliases.map(function(a){return a.toLowerCase();})).forEach(function(k){m[k]=entry;});
+  }
+  add('AD','AND','Andorra');
+  add('AE','ARE','United Arab Emirates','uae','emirates','the emirates');
+  add('AL','ALB','Albania');
+  add('AR','ARG','Argentina');
+  add('AT','AUT','Austria','österreich','oesterreich');
+  add('AU','AUS','Australia');
+  add('AZ','AZE','Azerbaijan');
+  add('BA','BIH','Bosnia and Herzegovina','bosnia');
+  add('BD','BGD','Bangladesh');
+  add('BE','BEL','Belgium','belgique','belgië');
+  add('BG','BGR','Bulgaria');
+  add('BH','BHR','Bahrain');
+  add('BR','BRA','Brazil','brasil');
+  add('BY','BLR','Belarus');
+  add('CA','CAN','Canada');
+  add('CH','CHE','Switzerland','schweiz','suisse','svizzera');
+  add('CL','CHL','Chile');
+  add('CN','CHN','China','prc','peoples republic of china');
+  add('CO','COL','Colombia');
+  add('CR','CRI','Costa Rica');
+  add('CY','CYP','Cyprus');
+  add('CZ','CZE','Czech Republic','czechia','czech');
+  add('DE','DEU','Germany','deutschland','allemagne');
+  add('DK','DNK','Denmark','danmark');
+  add('DO','DOM','Dominican Republic');
+  add('EE','EST','Estonia');
+  add('EG','EGY','Egypt');
+  add('ES','ESP','Spain','españa','espana');
+  add('FI','FIN','Finland','suomi');
+  add('FR','FRA','France','republique francaise');
+  add('GB','GBR','United Kingdom','uk','britain','great britain','england');
+  add('GE','GEO','Georgia');
+  add('GI','GIB','Gibraltar');
+  add('GR','GRC','Greece','hellas');
+  add('GT','GTM','Guatemala');
+  add('HK','HKG','Hong Kong');
+  add('HR','HRV','Croatia','hrvatska');
+  add('HU','HUN','Hungary','magyarország','magyarorszag');
+  add('ID','IDN','Indonesia');
+  add('IE','IRL','Ireland','éire','eire');
+  add('IL','ISR','Israel');
+  add('IN','IND','India','bharat');
+  add('IQ','IRQ','Iraq');
+  add('IS','ISL','Iceland','ísland','island');
+  add('IT','ITA','Italy','italia');
+  add('JO','JOR','Jordan');
+  add('JP','JPN','Japan','nippon','nihon');
+  add('KE','KEN','Kenya');
+  add('KR','KOR','South Korea','korea','republic of korea');
+  add('KW','KWT','Kuwait');
+  add('KZ','KAZ','Kazakhstan');
+  add('LB','LBN','Lebanon');
+  add('LI','LIE','Liechtenstein');
+  add('LT','LTU','Lithuania');
+  add('LU','LUX','Luxembourg');
+  add('LV','LVA','Latvia');
+  add('LY','LBY','Libya');
+  add('MA','MAR','Morocco');
+  add('MD','MDA','Moldova');
+  add('ME','MNE','Montenegro');
+  add('MK','MKD','North Macedonia','macedonia');
+  add('MT','MLT','Malta');
+  add('MU','MUS','Mauritius');
+  add('MX','MEX','Mexico','méxico','mejico');
+  add('MY','MYS','Malaysia');
+  add('NG','NGA','Nigeria');
+  add('NL','NLD','Netherlands','holland','the netherlands');
+  add('NO','NOR','Norway','norge','noreg');
+  add('NZ','NZL','New Zealand');
+  add('OM','OMN','Oman');
+  add('PE','PER','Peru','perú');
+  add('PH','PHL','Philippines','pilipinas');
+  add('PK','PAK','Pakistan');
+  add('PL','POL','Poland','polska');
+  add('PS','PSE','Palestine','palestinian territories');
+  add('PT','PRT','Portugal');
+  add('QA','QAT','Qatar');
+  add('RO','ROU','Romania','românia','rominia');
+  add('RS','SRB','Serbia');
+  add('RU','RUS','Russia','russian federation');
+  add('SA','SAU','Saudi Arabia','ksa');
+  add('SE','SWE','Sweden','sverige');
+  add('SG','SGP','Singapore');
+  add('SI','SVN','Slovenia');
+  add('SK','SVK','Slovakia');
+  add('SM','SMR','San Marino');
+  add('TH','THA','Thailand');
+  add('TN','TUN','Tunisia');
+  add('TR','TUR','Turkey','türkiye','turkiye');
+  add('TW','TWN','Taiwan');
+  add('UA','UKR','Ukraine');
+  add('US','USA','United States','usa','america','united states of america');
+  add('VE','VEN','Venezuela');
+  add('VN','VNM','Vietnam','viet nam');
+  add('XK','XKX','Kosovo');
+  add('ZA','ZAF','South Africa');
+  return m;
+})();
+function cnNormalize(raw){
+  if(!raw) return null;
+  var k=raw.trim().toLowerCase().replace(/[''`]/g,'').replace(/\s+/g,' ');
+  return countryMap[k]||null;
+}
+function cnLookup(){
+  var val=document.getElementById('cn-input').value;
+  var out=document.getElementById('cn-out');
+  if(!val.trim()){out.textContent='Try Deutschland or UAE.';out.className='d-out ph';return;}
+  var r=cnNormalize(val);
+  if(r){
+    out.className='d-out';
+    out.innerHTML='<span style="color:var(--teal);font-weight:700">'+escHtml(r.a2)+'</span>'
+      +' &middot; <span style="color:var(--teal)">'+escHtml(r.a3)+'</span>'
+      +' &middot; '+escHtml(r.name);
+  }else{
+    out.className='d-out';
+    out.innerHTML='<span style="color:#ef4444">Not found.</span> Try the English name, ISO alpha-2, or a common alias.';
+  }
+}
+var ibanLengths={
+  AD:24,AE:23,AL:28,AT:20,AZ:28,
+  BA:20,BE:16,BG:22,BH:22,BR:29,BY:28,
+  CH:21,CR:22,CY:28,CZ:24,
+  DE:22,DK:18,DO:28,
+  EE:20,EG:29,ES:24,
+  FI:18,FR:27,
+  GB:22,GE:22,GI:23,GL:18,GR:27,GT:28,
+  HR:21,HU:28,
+  IE:22,IL:23,IQ:23,IS:26,IT:27,
+  JO:30,
+  KW:30,KZ:20,
+  LB:28,LC:32,LI:21,LT:20,LU:20,LV:21,LY:25,
+  MC:27,MD:24,ME:22,MK:19,MR:27,MT:31,MU:30,
+  NL:18,NO:15,
+  PK:24,PL:28,PS:29,PT:25,
+  QA:29,
+  RO:24,RS:22,
+  SA:24,SC:31,SD:18,SE:24,SI:19,SK:24,SM:27,ST:25,
+  TL:23,TN:24,TR:26,
+  UA:29,
+  VA:22,VG:24,
+  XK:20
+};
+function ibMod97(iban){
+  var rearranged=iban.slice(4)+iban.slice(0,4);
+  var numeric='';
+  for(var i=0;i<rearranged.length;i++){
+    var c=rearranged.charCodeAt(i);
+    if(c>=65&&c<=90) numeric+=(c-55).toString(); else numeric+=rearranged[i];
+  }
+  var rem=0;
+  for(var j=0;j<numeric.length;j++) rem=(rem*10+parseInt(numeric[j],10))%97;
+  return rem;
+}
+function ibValidate(){
+  var countryRaw=document.getElementById('ib-country').value;
+  var ibanRaw=document.getElementById('ib-iban').value;
+  var out=document.getElementById('ib-out');
+  var iban=ibanRaw.replace(/\s+/g,'').toUpperCase();
+  var country=cnNormalize(countryRaw);
+  function row(ok,label,detail){
+    return '<div style="display:flex;gap:8px;align-items:baseline;margin:2px 0">'
+      +'<span style="color:'+(ok?'#22c55e':'#ef4444')+';font-weight:700">'+(ok?'&#10003;':'&#10007;')+'</span>'
+      +'<span>'+label+'</span>'
+      +(detail?'<span style="color:var(--muted);font-size:11px">'+detail+'</span>':'')
+      +'</div>';
+  }
+  if(!countryRaw.trim()&&!ibanRaw.trim()){out.textContent='Try Deutschland or UAE.';out.className='d-out ph';return;}
+  out.className='d-out';
+  var html='';
+  var countryOk=!!country;
+  html+=row(countryOk,'Country resolves',countryOk?escHtml(country.a2+' / '+country.a3+' / '+country.name):escHtml(countryRaw)+' not found');
+  if(!iban){out.innerHTML=html;return;}
+  var prefixA2=iban.slice(0,2);
+  var prefixOk=countryOk&&prefixA2===country.a2;
+  html+=row(prefixOk,'IBAN prefix matches country',escHtml(prefixA2)+(countryOk?' vs expected '+escHtml(country.a2):''));
+  var expectedLen=countryOk?ibanLengths[country.a2]:null;
+  var lenOk=expectedLen!=null&&iban.length===expectedLen;
+  html+=row(lenOk,'IBAN length',iban.length+(expectedLen!=null?' / expected '+expectedLen:' (unknown country)'));
+  var checksumOk=false;
+  if(/^[A-Z]{2}[0-9]{2}[A-Z0-9]+$/.test(iban)) checksumOk=ibMod97(iban)===1;
+  html+=row(checksumOk,'Mod-97 checksum',checksumOk?'valid':'invalid');
+  out.innerHTML=html;
+}
+var _csvCleaned=null;
+var CSV_MAX_BYTES=2*1024*1024,CSV_MAX_ROWS=5000,CSV_PREVIEW_ROWS=500;
+function csvLoad(input){
+  _csvCleaned=null;document.getElementById('csv-dl-btn').disabled=true;
+  var file=input.files[0];
+  if(!file) return;
+  var out=document.getElementById('csv-out');
+  if(file.size>CSV_MAX_BYTES){
+    out.className='d-out';
+    out.innerHTML='<span style="color:#ef4444">File too large (max 2 MB). Please upload a smaller CSV.</span>';
+    document.getElementById('csv-dl-btn').disabled=true;_csvCleaned=null;
+    input.value='';return;
+  }
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var parsed=csvParse(e.target.result);
+    if(!parsed||!parsed.rows.length){out.className='d-out';out.innerHTML='<span style="color:#ef4444">Could not parse CSV.</span>';return;}
+    if(parsed.rows.length>CSV_MAX_ROWS){
+      out.className='d-out';
+      out.innerHTML='<span style="color:#ef4444">Too many rows (max '+CSV_MAX_ROWS+'). Please upload a smaller file.</span>';
+      document.getElementById('csv-dl-btn').disabled=true;_csvCleaned=null;return;
+    }
+    var colIdx=parsed.headers.findIndex(h=>/^country$/i.test(h));
+    for(var i=0;colIdx<0&&i<parsed.headers.length;i++){if(/country/i.test(parsed.headers[i].trim())){colIdx=i;break;}}
+    if(colIdx===-1){
+      out.className='d-out';
+      out.innerHTML='<span style="color:#ef4444">No "Country" column found.</span> Headers: '+parsed.headers.map(escHtml).join(', ');
+      document.getElementById('csv-dl-btn').disabled=true;_csvCleaned=null;return;
+    }
+    var cleaned={headers:parsed.headers.slice(),rows:[]};
+    cleaned.headers.splice(colIdx+1,0,cleaned.headers[colIdx]+'_ISO2');
+    var tableRows=[],notFound=0;
+    parsed.rows.forEach(function(row){
+      var orig=row[colIdx]||'';
+      var norm=cnNormalize(orig);
+      if(!norm) notFound++;
+      var newRow=row.slice();
+      newRow.splice(colIdx+1,0,norm?norm.a2:'');
+      cleaned.rows.push(newRow);
+      tableRows.push({orig:orig,name:norm?norm.name:'',a2:norm?norm.a2:'',ok:!!norm});
+    });
+    _csvCleaned=cleaned;
+    var previewRows=tableRows.slice(0,CSV_PREVIEW_ROWS);
+    var truncated=tableRows.length>CSV_PREVIEW_ROWS;
+    var html='<table style="border-collapse:collapse;font-size:11px;width:100%">'
+      +'<thead><tr>'
+      +'<th style="text-align:left;padding:3px 8px;border-bottom:1px solid var(--border);color:var(--muted)">Original</th>'
+      +'<th style="text-align:left;padding:3px 8px;border-bottom:1px solid var(--border);color:var(--muted)">Normalized Name</th>'
+      +'<th style="text-align:left;padding:3px 8px;border-bottom:1px solid var(--border);color:var(--muted)">Alpha-2</th>'
+      +'</tr></thead><tbody>';
+    previewRows.forEach(function(r){
+      html+='<tr>'
+        +'<td style="padding:2px 8px;border-bottom:1px solid var(--border)">'+escHtml(r.orig)+'</td>'
+        +'<td style="padding:2px 8px;border-bottom:1px solid var(--border);color:'+(r.ok?'inherit':'#ef4444')+'">'+(r.ok?escHtml(r.name):'<em>not found</em>')+'</td>'
+        +'<td style="padding:2px 8px;border-bottom:1px solid var(--border);font-weight:'+(r.ok?'700':'400')+';color:'+(r.ok?'var(--teal)':'#ef4444')+'">'+escHtml(r.a2)+'</td>'
+        +'</tr>';
+    });
+    html+='</tbody></table>';
+    if(truncated) html+='<div style="font-size:11px;color:#f59e0b;margin-top:4px">&#9432; Preview shows first '+CSV_PREVIEW_ROWS+' of '+tableRows.length+' rows. Download includes all rows.</div>';
+    if(notFound>0) html+='<div style="font-size:11px;color:#f59e0b;margin-top:4px">&#9888; '+notFound+' row'+(notFound>1?'s':'')+' could not be normalized — original value kept.</div>';
+    out.className='d-out';out.innerHTML=html;
+    document.getElementById('csv-dl-btn').disabled=false;
+  };
+  reader.readAsText(file);
+}
+function csvDownload(){
+  if(!_csvCleaned) return;
+  const escCsv=safeCell;
+  var lines=[_csvCleaned.headers.map(escCsv).join(',')];
+  _csvCleaned.rows.forEach(function(r){lines.push(r.map(escCsv).join(','));});
+  var blob=new Blob([lines.join('\r\n')],{type:'text/csv'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='cleaned.csv';a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// Travel Time Demo
+function ttMulberry32(s){
+  return function(){
+    s|=0;s=(s+0x6D2B79F5)|0;
+    var t=Math.imul(s^(s>>>15),1|s);
+    t=(t+Math.imul(t^(t>>>7),61|t))^t;
+    return((t^(t>>>14))>>>0)/4294967296;
+  };
+}
+function ttHaversineKm(lat1,lng1,lat2,lng2){
+  var R=6371,toRad=function(d){return d*Math.PI/180;};
+  var dLat=toRad(lat2-lat1),dLng=toRad(lng2-lng1);
+  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLng/2)*Math.sin(dLng/2);
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function ttGeoLengthKm(pts){
+  var total=0;
+  for(var i=1;i<pts.length;i++) total+=ttHaversineKm(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1]);
+  return total;
+}
+function ttPtInPoly(lat,lng,ring){
+  var x=lng,y=lat,inside=false;
+  for(var i=0,j=ring.length-1;i<ring.length;j=i++){
+    var xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];
+    if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi)) inside=!inside;
+  }
+  return inside;
+}
+// Generate 300 routes with identical seed/PRNG as the original React app
+function ttGenRecords(){
+  var rand=ttMulberry32(42);
+  var LAT_MIN=40.68,LAT_MAX=40.82,LNG_MIN=-74.02,LNG_MAX=-73.93,SPEED=25;
+  var rng=function(a,b){return rand()*(b-a)+a;};
+  var out=[];
+  for(var i=0;i<300;i++){
+    var oLat=rng(LAT_MIN,LAT_MAX),oLng=rng(LNG_MIN,LNG_MAX);
+    var dLat=rng(LAT_MIN,LAT_MAX),dLng=rng(LNG_MIN,LNG_MAX);
+    var dist=ttHaversineKm(oLat,oLng,dLat,dLng);
+    out.push({id:i+1,oLat:oLat,oLng:oLng,dLat:dLat,dLng:dLng,
+      distKm:dist,time:dist/SPEED*60,geo:[[oLat,oLng],[dLat,dLng]]});
+  }
+  return out;
+}
+var ttOrigData=ttGenRecords();
+var ttData=ttOrigData.map(function(r){return Object.assign({},r);});
+var ttMap=null,ttPolylines=[],ttChangedIds=new Set(),ttShowGrid=false;
+var ttDrawing=false,ttPicking=false,ttDrawHandler=null,ttDrawnLayer=null,ttCurrentRing=null,ttVertexCount=0;
+var ttRoutePoints=[],ttRouteMarkers=[],ttRouteLine=null,ttRouteLineBg=null;
+var ttRouteStartPt=null,ttRouteDistKm=null;
+var ttStartIcon=null,ttEndIcon=null;
+
+function ttColor(t){return t<10?'#22c55e':t<=25?'#f59e0b':'#ef4444';}
+
+function ttDraw(){
+  ttPolylines.forEach(function(p){
+    if(Array.isArray(p)){p.forEach(function(l){ttMap.removeLayer(l);});}
+    else ttMap.removeLayer(p);
+  });
+  ttPolylines=[];
+  ttData.forEach(function(r){
+    var changed=ttChangedIds.has(r.id);
+    if(!ttShowGrid&&!changed) return;
+    var pos=r.geo,color=ttColor(r.time);
+    var tip='Route #'+r.id+' — '+r.time.toFixed(1)+' min';
+    if(changed){
+      var bg=L.polyline(pos,{color:'#ffffff',weight:7,opacity:0.5});
+      var fg=L.polyline(pos,{color:color,weight:3.5,opacity:1}).bindTooltip(tip,{sticky:true});
+      bg.addTo(ttMap);fg.addTo(ttMap);ttPolylines.push([bg,fg]);
+    } else {
+      var p=L.polyline(pos,{color:color,weight:1.5,opacity:0.6}).bindTooltip(tip,{sticky:true});
+      p.addTo(ttMap);ttPolylines.push(p);
+    }
+  });
+}
+
+function ttStats(){
+  document.getElementById('tt-stats').textContent='300 routes · '+ttChangedIds.size+' modified';
+}
+function ttHint(msg){var el=document.getElementById('tt-hint');if(el)el.textContent=msg;}
+
+// Recompute travel time from current ttData — called by Calc button AND after GIS refresh
+function ttRecalcTravelTime(){
+  if(!ttRouteStartPt) return null;
+  var nearest=ttData[0],nearestOrig=ttOrigData[0],minD=Infinity;
+  ttData.forEach(function(r,i){
+    var d=ttHaversineKm(ttRouteStartPt.lat,ttRouteStartPt.lng,r.oLat,r.oLng);
+    if(d<minD){minD=d;nearest=r;nearestOrig=ttOrigData[i];}
+  });
+  const ratio=ttRouteDistKm/Math.max(0.001,nearestOrig.distKm);
+  return{distKm:ttRouteDistKm,origTime:nearestOrig.time*ratio,currTime:nearest.time*ratio};
+}
+function ttShowResults(c){
+  if(!c) return;
+  document.getElementById('tt-dist').textContent=c.distKm.toFixed(2)+' km';
+  document.getElementById('tt-orig-time').textContent=c.origTime.toFixed(1)+' min';
+  var el=document.getElementById('tt-curr-time');
+  el.textContent=c.currTime.toFixed(1)+' min';
+  el.style.color=c.currTime>c.origTime?'#ef4444':c.currTime<c.origTime?'#22c55e':'inherit';
+  document.getElementById('tt-results').style.display='block';
+}
+function ttCalculateRoute(){ttShowResults(ttRecalcTravelTime());}
+
+function ttInitMap(){
+  if(ttMap) return;
+  ttStartIcon=L.divIcon({html:'A',className:'route-pin',iconSize:[26,26]});
+  ttEndIcon=L.divIcon({html:'B',className:'route-pin',iconSize:[26,26]});
+  ttMap=L.map('tt-map',{scrollWheelZoom:false}).setView([40.750,-73.980],13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19
+  }).addTo(ttMap);
+  ttDrawnLayer=new L.FeatureGroup();
+  ttMap.addLayer(ttDrawnLayer);
+
+  // Load pre-built OSRM geometries and swap straight-line fallbacks
+  fetch('./routeGeometries.json')
+    .then(function(r){return r.json();})
+    .then(function(geos){
+      var geoMap={};
+      geos.forEach(function(g){geoMap[g.id]=g;});
+      ttOrigData=ttOrigData.map(function(r){
+        var g=geoMap[r.id];
+        return g?Object.assign({},r,{distKm:g.distanceKm,time:g.travelTimeMin,geo:g.geometry}):r;
+      });
+      ttData=ttData.map(function(r){
+        var g=geoMap[r.id];
+        return g?Object.assign({},r,{distKm:g.distanceKm,time:g.travelTimeMin,geo:g.geometry}):r;
+      });
+      if(ttChangedIds.size>0||ttShowGrid) ttDraw();
+    }).catch(function(){});
+
+  ttMap.on(L.Draw.Event.CREATED,function(e){
+    ttDrawnLayer.clearLayers();
+    ttDrawnLayer.addLayer(e.layer);
+    var ring=e.layer.toGeoJSON().geometry.coordinates[0];
+    ttCurrentRing=ring;
+    var changed=[];
+    ttData=ttData.map(function(r){
+      if(!ttPtInPoly(r.oLat,r.oLng,ring)) return r;
+      changed.push(r.id);
+      return Object.assign({},r,{time:r.time*(1+(Math.random()*1.0-0.4))});
+    });
+    ttChangedIds=new Set(changed);
+    ttDrawing=false;ttVertexCount=0;
+    document.getElementById('tt-btn-draw').classList.remove('d-btn-active');
+    document.getElementById('tt-btn-close').style.display='none';
+    document.getElementById('tt-btn-refresh').disabled=false;
+    ttMap.getContainer().style.cursor='';
+    ttDraw();ttStats();
+    ttHint(changed.length+' route'+(changed.length!==1?'s':'')+' updated inside polygon.');
+  });
+  ttMap.on('draw:drawvertex',function(){
+    ttVertexCount++;
+    var btn=document.getElementById('tt-btn-close');
+    if(btn) btn.disabled=(ttVertexCount<3);
+  });
+  ttMap.on('draw:drawstop',function(){
+    ttDrawing=false;ttVertexCount=0;
+    document.getElementById('tt-btn-draw').classList.remove('d-btn-active');
+    document.getElementById('tt-btn-close').style.display='none';
+    ttMap.getContainer().style.cursor='';
+  });
+  ttMap.on('click',function(e){
+    if(!ttPicking||ttDrawing) return;
+    if(ttRoutePoints.length>=2) ttClearRoute();
+    ttRoutePoints.push({lat:e.latlng.lat,lng:e.latlng.lng});
+    ttRouteMarkers.push(L.marker([e.latlng.lat,e.latlng.lng],
+      {icon:ttRoutePoints.length===1?ttStartIcon:ttEndIcon}).addTo(ttMap));
+    if(ttRoutePoints.length===2){
+      ttHint('Routing via OSRM…');
+      ttFetchRoute(ttRoutePoints[0],ttRoutePoints[1]);
+    } else {
+      ttHint('Start placed — click again to place end point.');
+    }
+  });
+  ttDraw();ttStats();
+}
+
+function ttClearRoute(){if(_ttFetchCtrl)_ttFetchCtrl.abort();
+  ttRoutePoints=[];
+  ttRouteMarkers.forEach(function(m){ttMap.removeLayer(m);});
+  ttRouteMarkers=[];
+  if(ttRouteLine){ttMap.removeLayer(ttRouteLine);ttRouteLine=null;}
+  if(ttRouteLineBg){ttMap.removeLayer(ttRouteLineBg);ttRouteLineBg=null;}
+  ttRouteStartPt=null;ttRouteDistKm=null;
+  document.getElementById('tt-results').style.display='none';
+  document.getElementById('tt-btn-calc').disabled=true;
+}
+
+var _ttFetchTs=0,_ttFetchCtrl=null,TT_FETCH_COOLDOWN=3000;
+async function ttFetchRoute(a,b){
+  var now=Date.now();
+  if(now-_ttFetchTs<TT_FETCH_COOLDOWN){ttHint('Please wait a moment before requesting another route.');return;}
+  if(_ttFetchCtrl){try{_ttFetchCtrl.abort();}catch(e){}}
+  _ttFetchCtrl=new AbortController();
+  _ttFetchTs=now;
+  var url='https://router.project-osrm.org/route/v1/driving/'+a.lng+','+a.lat+';'+b.lng+','+b.lat+'?overview=full&geometries=geojson';
+  var pts=null;
+  try{
+    var res=await fetch(url,{signal:AbortSignal.any([_ttFetchCtrl.signal,AbortSignal.timeout(6000)])});var data=await res.json();
+    if(data.code==='Ok'&&data.routes&&data.routes.length)
+      pts=data.routes[0].geometry.coordinates.map(function(c){return[c[1],c[0]];});
+  }catch(e){if(e.name==='AbortError')return;}
+  _ttFetchCtrl=null;
+  const estimated=!pts;if(!pts) pts=[[a.lat,a.lng],[b.lat,b.lng]];
+  if(ttRouteLineBg) ttMap.removeLayer(ttRouteLineBg);
+  if(ttRouteLine) ttMap.removeLayer(ttRouteLine);
+  ttRouteLineBg=L.polyline(pts,{color:'#ffffff',weight:8,opacity:0.5}).addTo(ttMap);
+  ttRouteLine=L.polyline(pts,{color:'#3b82f6',weight:4,opacity:0.95,dashArray:'8 4'}).addTo(ttMap);
+  ttRouteStartPt={lat:a.lat,lng:a.lng};
+  ttRouteDistKm=ttGeoLengthKm(pts);
+  document.getElementById('tt-btn-calc').disabled=false;
+  ttHint(estimated?'Routing unavailable. Straight-line estimate only.':'Route drawn — click “Calc travel time” to see results.');
+}
+
+function ttToggleDraw(){
+  if(!ttMap) ttInitMap();
+  if(ttPicking){ttPicking=false;document.getElementById('tt-btn-pick').classList.remove('d-btn-active');ttMap.getContainer().style.cursor='';}
+  ttDrawing=!ttDrawing;
+  var btn=document.getElementById('tt-btn-draw');
+  if(ttDrawing){
+    btn.classList.add('d-btn-active');ttMap.getContainer().style.cursor='crosshair';
+    ttDrawHandler=new L.Draw.Polygon(ttMap,{shapeOptions:{color:'#6366f1',weight:2},allowIntersection:false,snapDistance:20});
+    ttDrawHandler.enable();
+    var cb=document.getElementById('tt-btn-close');cb.style.display='';cb.disabled=true;
+    ttVertexCount=0;
+    ttHint('Click map to draw a polygon — click the first point to close it.');
+  } else {
+    btn.classList.remove('d-btn-active');ttMap.getContainer().style.cursor='';
+    document.getElementById('tt-btn-close').style.display='none';
+    if(ttDrawHandler){ttDrawHandler.disable();ttDrawHandler=null;}
+    ttHint('');
+  }
+}
+
+function ttClosePoly(){if(ttDrawHandler&&ttVertexCount>=3) ttDrawHandler._finishShape();}
+
+function ttRefreshGIS(){
+  if(!ttCurrentRing) return;
+  var inside=ttData.filter(function(r){return ttPtInPoly(r.oLat,r.oLng,ttCurrentRing);});
+  if(!inside.length){ttHint("No route origins inside this area. Draw a larger area.");return;}
+  var pct=0.15+Math.random()*0.45;
+  var subsetSize=Math.max(1,Math.min(inside.length,Math.round(inside.length*pct)));
+  var shuffled=inside.slice().sort(function(){return Math.random()-0.5;});
+  var selectedIds=new Set(shuffled.slice(0,subsetSize).map(function(r){return r.id;}));
+  ttData=ttData.map(function(r,i){
+    if(!selectedIds.has(r.id)) return r;
+    return Object.assign({},r,{time:ttOrigData[i].time*(1+(Math.random()*0.6-0.3))});
+  });
+  selectedIds.forEach(id=>ttChangedIds.add(id));
+  ttDraw();ttStats();
+  ttHint('Refreshed '+subsetSize+' route'+(subsetSize!==1?'s':'')+' from GIS cache.');
+  if(ttRouteStartPt) ttShowResults(ttRecalcTravelTime());
+}
+
+function ttTogglePick(){
+  if(!ttMap) ttInitMap();
+  if(ttDrawing) ttToggleDraw();
+  ttPicking=!ttPicking;
+  var btn=document.getElementById('tt-btn-pick');
+  if(ttPicking){
+    btn.classList.add('d-btn-active');ttMap.getContainer().style.cursor='crosshair';
+    ttHint('Click map to place start point…');
+  } else {
+    btn.classList.remove('d-btn-active');ttMap.getContainer().style.cursor='';ttHint('');
+  }
+}
+
+function ttToggleGrid(checked){
+  if(!ttMap) ttInitMap();
+  ttShowGrid=checked;ttDraw();
+}
+
+function ttResetDB(){
+  ttData=ttOrigData.map(function(r){return Object.assign({},r);});
+  ttChangedIds=new Set();ttCurrentRing=null;ttVertexCount=0;
+  if(ttDrawHandler){ttDrawHandler.disable();ttDrawHandler=null;}
+  ttDrawing=false;ttPicking=false;ttShowGrid=false;
+  document.getElementById('tt-btn-draw').classList.remove('d-btn-active');
+  document.getElementById('tt-btn-pick').classList.remove('d-btn-active');
+  document.getElementById('tt-btn-close').style.display='none';
+  document.getElementById('tt-btn-refresh').disabled=true;
+  var chk=document.getElementById('tt-grid-chk');if(chk) chk.checked=false;
+  if(ttMap){
+    ttMap.getContainer().style.cursor='';
+    if(ttDrawnLayer) ttDrawnLayer.clearLayers();
+    ttClearRoute();ttDraw();
+  }
+  ttStats();ttHint('');
+}
+
+(function(){
+  var el=document.getElementById('tt-map');
+  if(!el) return;
+  new IntersectionObserver(function(entries){
+    if(entries[0].isIntersecting&&!ttMap) ttInitMap();
+  },{threshold:0.1}).observe(el);
+}());
+</script>
+<script>function csvParse(raw){
+ const all=[]; let row=[],val='',quoted=false,closed=false;
+ for(let i=0;i<raw.length;i++){
+  let c=raw[i];
+  if(quoted){
+   if(c!=='"')val+=c;
+   else if(raw[i+1]==='"'){val+='"';i++}
+   else {quoted=false;closed=true}
+  }else if(c===','||c==='\n'||c==='\r'){
+   row.push(val);val='';closed=false;
+   if(c!==','){if(row.some(s=>s.trim())) all.push(row);row=[]}
+  }else if(closed)return null;
+  else if(c==='"'){if(val)return null;quoted=true}
+  else val+=c;
+ }
+ if(quoted)return null;
+ row.push(val);if(row.some(s=>s.trim()))all.push(row);
+ if(!all.length)return null;
+ const headers=all.shift().map(x=>x.trim());
+ if(new Set(headers.map(x=>x.toLowerCase())).size!==headers.length||headers.includes('')||all.some(r=>r.length!==headers.length))return null;
+ return {headers,rows:all}
+}
+function safeCell(v){
+ let s=String(v);if(/^\s*[=+@-]/.test(s))s="'"+s;
+ return '"'+s.replaceAll('"','""')+'"'
+}
+</script><script>
+const menuPanel=document.getElementById('nav-links'),burger=document.getElementById('nav-burger');
+new MutationObserver(()=>burger.setAttribute('aria-expanded',String(menuPanel.classList.contains('open')))).observe(menuPanel,{attributes:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuPanel.classList.contains('open')){toggleNav();burger.focus()}});
+
+const instruments=[...document.querySelectorAll('#instruments a')];
+function choose(scroll){
+ const tool=instruments.find(a=>a.hash===location.hash);
+ for(const a of instruments){
+  const on=a===(tool||instruments[0]);
+  a.setAttribute('aria-current',String(on));
+  document.querySelector(a.hash).hidden=!on;
+ }
+ if(ttMap)ttMap.invalidateSize();
+ if(tool&&scroll){
+  const station=document.querySelector('#station');
+  station.focus({preventScroll:true});station.scrollIntoView({behavior:'instant'})
+ }
+ const idx=['#c-jwt','#c-saml','#c-api','#c-sql','#c-xslt'].indexOf(location.hash);
+ if(idx>=0){document.querySelectorAll('.code-tab')[idx].click();document.getElementById('code').scrollIntoView()}
+}
+instruments.forEach(a=>a.onclick=()=>{if(a.hash===location.hash)choose(true)});
+addEventListener('hashchange',()=>choose(true));choose(true);
+document.querySelectorAll('.d-out').forEach(e=>e.setAttribute('aria-live','polite'));
+</script></body></html>
