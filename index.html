@@ -1874,7 +1874,7 @@ function ttRefreshGIS(){
   if(!ttCurrentRing) return;
   var inside=ttData.filter(function(r){return ttPtInPoly(r.oLat,r.oLng,ttCurrentRing);});
   if(!inside.length){ttHint("No route origins inside this area. Draw a larger area.");return;}
-  var pct=0.17Math.random()*0.45;
+  var pct=0.15+Math.random()*0.45;
   var subsetSize=Math.max(1,Math.min(inside.length,Math.round(inside.length*pct)));
   var shuffled=inside.slice().sort(function(){return Math.random()-0.5;});
   var selectedIds=new Set(shuffled.slice(0,subsetSize).map(function(r){return r.id;}));
