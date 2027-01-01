@@ -1,4 +1,4 @@
-// Current-tab analytics. No URL, field content or visitor history is sent to a server.
+// Only fixed metric IDs, a random page nonce and the active section leave the tab after opt-in.
 (() => {
   'use strict';
   const host = document.createElement('div');
@@ -49,6 +49,10 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
 }
 @media(max-width:370px){.panel{padding-inline:9px}.tools button{font-size:11px;padding:7px 6px}.counts{gap:6px}#here{font-size:12px;max-width:36vw}.counts b{font-size:14px}.copy{font-size:12px}}
 @media(max-height:500px){.bar,.copy{display:none}.panel{gap:3px;padding-block:5px}}
+#consent{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid #4b5149;padding-top:6px;font-size:13px;color:#e5e7de}
+#consent[hidden]{display:none}#consent button{padding:6px 11px}#accept{color:#ffac7a}
+#history{display:block;color:#ffb88a;margin:12px 0;font-weight:bold}
+@media(max-width:980px){#consent{font-size:12px;gap:5px}#consent span{flex:1;min-width:150px}#consent button{padding:7px;font-size:12px}}
 </style>
 <section class="panel" aria-label="Live portfolio analytics">
 <div class="title"><h1>Built with <strong>3 parallel Codex agents</strong></h1><a href="build-replay.html" aria-label="Replay the Codex build">Replay<span class="long"> the build</span> ↗︎</a></div>
@@ -56,13 +60,14 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
 <div class="metrics"><span id="here"></span><div class="counts"><span><b id="time"></b> <small id="state">Live</small></span><span><b id="sections"></b> <small>Sections</small></span><span><b id="actions"></b> <small>Actions</small></span></div></div>
 <div class="bar" aria-label="Last 40 active seconds"></div>
 <div class="tools"><button data-go="projects">Field notes</button><button data-go="simulator">ERP simulator</button><button data-go="demos">Lab</button><button id="toggle" aria-controls="report" aria-expanded="false">Full report ↓</button></div>
+<div id="consent" hidden><span>Share usage counts and your live section to improve this site? No form values.</span><button id="accept">Allow</button><button id="decline">No thanks</button></div>
 </section>
 <section id="report" aria-label="Your section report" hidden>
 <div class="summary"><b>Section report</b><button id="pause">Pause</button><button id="reset">Reset</button></div>
-<p>Orange marks your current section. Time pauses while this report is open, the tab is hidden or you’re idle for a minute.</p>
+<a id="history" href="build-replay.html#report">See 7, 30 and 90 day trends →</a><p>Orange marks your current section. Time pauses while this report is open, the tab is hidden or you’re idle for a minute.</p>
 <small class="key"><span>Section</span><span>Time</span><span>Uses</span><span>Others</span></small>
 <div id="rows"></div>
-<label><input id="share" type="checkbox">Share my section with other tabs</label>
+<label><input id="share" type="checkbox">Share usage counts and my live section</label>
 <p id="privacy"></p>
 <a href="build-replay.html">Inspect the Codex build and tests ↗︎</a>
 </section>`;
@@ -127,28 +132,84 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
   }
   const format=ms=>Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0');
   const active=()=>!paused && report.hidden && !document.hidden && performance.now()-input<60000;
-  let channel=null;
-  const peers=new Map(), id=crypto.randomUUID?.();
-  const share=$('share');
-  share.disabled=!id || !('BroadcastChannel' in window);
-  function announce(){
-    channel?.postMessage({id,area:!paused&&!document.hidden&&performance.now()-input<60000?current:null});
+  // Off by default. Storage, the preview override and choice are scoped to one tab.
+  const endpoint='https://ofer-portfolio-insights-f39c.frillyaster64.chatgpt.site';
+  const share=$('share'),choice='osm.measure.v1';
+  let pref='';
+  try{pref=sessionStorage.getItem(choice)||''}catch{}
+  const preview=new URLSearchParams(location.search).get('preview');
+  if(preview==='1'||preview==='0'){
+    pref=preview==='1'?'test':'no';
+    try{sessionStorage.setItem(choice,pref)}catch{}
   }
-  share.onchange=()=>{
-    if(share.checked){
-      channel=new BroadcastChannel('osm.enterprise-implementations.presence');
-      channel.onmessage=({data:m})=>{
-        if(!m || typeof m.id!=='string' || m.id===id)return;
-        if(keys.includes(m.area))peers.set(m.id,{area:m.area,at:Date.now()});
-        else peers.delete(m.id);
-      };
-      announce();
-    }else{
-      channel?.postMessage({id,area:null});channel?.close();channel=null;peers.clear();
+  const blocked=pref==='test'||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||location.hostname!=='ofermanom-hub.github.io'||!crypto.randomUUID;
+  const id=crypto.randomUUID?.(),page=document.getElementById('hero')?'i':'l';
+  share.disabled=blocked;
+  share.checked=!blocked&&pref==='yes';
+  $('consent').hidden=blocked||!!pref;
+  let status='',peers=null,sequence=0,times=new WeakMap(),sent=new Set(),pending=new Set();
+  const enabled=()=>share.checked&&!blocked;
+  function record(k,used=false){
+    if(!enabled()||!active())return;
+    const tag=(used?'+':'-')+k;
+    if(!sent.has(tag))pending.add(tag);
+  }
+  function measure(){
+    if(!enabled()||!active()){times=new WeakMap();return}
+    const now=performance.now();
+    for(const el of document.querySelectorAll('[data-meter],#rows button')){
+      const k=el.dataset.meter||'row';
+      const r=el.getBoundingClientRect();
+      let left=Math.max(0,r.left),right=Math.min(innerWidth,r.right);
+      let top=Math.max(r.top,el.closest('nav')?host.offsetHeight:offset),bottom=Math.min(innerHeight,r.bottom);
+      if(!r.width||!r.height||right<=left||bottom<=top||el.disabled||el.closest('details:not([open])')&&!el.closest('summary')||getComputedStyle(el).visibility==='hidden'||el.checkVisibility?.({opacityProperty:true})===false){times.delete(el);continue}
+      for(let p=getComputedStyle(el).position==='fixed'?null:el.parentElement;p;p=p.parentElement){
+        const style=getComputedStyle(p);
+        if(style.overflowX==='visible'&&style.overflowY==='visible')continue;
+        const box=p.getBoundingClientRect(),x=box.left+p.clientLeft,y=box.top+p.clientTop;
+        if(style.overflowX!=='visible'){left=Math.max(left,x);right=Math.min(right,x+p.clientWidth)}
+        if(style.overflowY!=='visible'){top=Math.max(top,y);bottom=Math.min(bottom,y+p.clientHeight)}
+      }
+      const area=Math.max(0,right-left)*Math.max(0,bottom-top);
+      if(area<Math.min(innerWidth,r.width)*Math.min(innerHeight-offset,r.height)*.5){times.delete(el);continue}
+      if(!times.has(el))times.set(el,now);
+      if(now-times.get(el)>=1000)record(k);
+      if(k[1]==='s'&&now-times.get(el)>=5000)record(k,true);
     }
+  }
+  let busy=false,again=false;
+  async function announce(leave=false){
+    if(!enabled()&&!leave)return;
+    if(busy&&!leave){again=true;return}
+    const area=leave||paused||document.hidden||performance.now()-input>=60000?'':current;
+    const batch=enabled()?[...pending].slice(0,18):[];
+    const seq=++sequence;busy=true;
+    try{
+      const res=await fetch(endpoint+'/measure',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify([id,page,area,batch]),signal:AbortSignal.timeout(7000)});
+      if(!res.ok)throw Error();
+      const info=await res.json();
+      if(seq!==sequence||!enabled())return;
+      for(const tag of batch){pending.delete(tag);sent.add(tag)}
+      peers=area?info.others:null;
+      status=area?'Connected · current counts only.':'Sharing paused.';
+      if(pending.size&&area)again=true;
+    }catch{peers=null;status='Offline · local activity only. Retrying.'}
+    finally{if(seq===sequence){busy=false;if(again){again=false;announce()}paint()}}
+  }
+  function choose(yes){
+    if(blocked)return;
+    share.checked=yes;pref=yes?'yes':'no';
+    try{sessionStorage.setItem(choice,pref)}catch{}
+    $('consent').hidden=true;resize();scan();
+    input=performance.now();pending.clear();peers=null;status='';
+    if(yes){measure();announce()}else if(sequence)announce(true);
     paint();
-  };
-  setInterval(announce,5000);
+  }
+  share.onchange=()=>choose(share.checked);
+  $('accept').onclick=()=>choose(true);
+  $('decline').onclick=()=>choose(false);
+  setInterval(measure,500);
+  setInterval(()=>{if(enabled()&&!document.hidden&&!paused&&performance.now()-input<65000)announce()},6000);
   function paint(){
     const total=keys.reduce((s,k)=>s+data[k].ms,0);
     const uses=keys.reduce((s,k)=>s+data[k].uses,0);
@@ -168,7 +229,7 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
     });
     ui.querySelectorAll('.tools [data-go]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===current));
     if(report.hidden)return;
-    for(const [key,p] of peers)if(Date.now()-p.at>20000)peers.delete(key);
+
     const max=Math.max(1000,...keys.map(k=>data[k].ms));
     for(const k of keys){
       const r=rows[k],v=data[k];
@@ -176,9 +237,9 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
       r.querySelector('i').style.width=(100*v.ms/max)+'%';
       r.children[1].textContent=v.ms?format(v.ms):'—';
       r.children[2].textContent=v.uses;
-      r.children[3].textContent=channel?[...peers.values()].filter(p=>p.area===k).length:'—';
+      r.children[3].textContent=peers?peers[k]||0:'—';
     }
-    $('privacy').textContent=channel?'Blue counts show other opted-in windows in this browser. Only a temporary ID and the current section are shared.':'Counts stay in this tab. Other tabs in this browser can opt in. No form values are recorded.';
+    $('privacy').textContent=blocked?(pref==='test'?'Test mode · excluded from analytics.':'Sharing disabled in this browser.'):(enabled()?(status||'Connecting…')+' Blue counts show other active sessions. Your current section and random page ID expire from live counts after 20 seconds. Opting out stops future collection.':'Private to this tab. Opt in to contribute and see other active sessions.')+' No field contents or filenames. Daily totals cover up to 180 days.';
   }
   let elapsed=0;
   function tick(){
@@ -215,6 +276,8 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
     if(!report.hidden)toggle(false);
     const c=e.target.closest('button,summary,a,input,textarea,select');
     if(!c||c.matches('input,textarea,select')!==(evt==='change'))return;
+    const item=c.closest('[data-meter],#rows button');
+    if(item&&!item.disabled){const k=item.dataset.meter||'row';if(k[1]!=='s'){record(k);record(k,true);if(enabled())announce()}}
     action(sectionFor(c)||current);
   },true);
   for(const ev of ['wheel','touchstart','pointerdown','keydown'])document.addEventListener(ev,e=>{
@@ -222,7 +285,7 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
   },{passive:true});
   window.addEventListener('hashchange',()=>{pin=sectionFor(target());scan();paint()});
   window.addEventListener('scroll',()=>{input=performance.now();scan()},{passive:true});
-  window.addEventListener('pagehide',()=>{save();channel?.postMessage({id,area:null})});
+  window.addEventListener('pagehide',()=>{save();if(enabled())announce(true)});
   document.addEventListener('visibilitychange',()=>{last=performance.now();if(!document.hidden)input=last;else save();announce()});
-  scan();paint();setInterval(tick,500);
+  scan();paint();if(enabled()&&active())announce();setInterval(tick,500);
 })();
