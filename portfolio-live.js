@@ -55,8 +55,8 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
 @media(max-width:980px){#consent{font-size:12px;gap:5px}#consent span{flex:1;min-width:150px}#consent button{padding:7px;font-size:12px}}
 </style>
 <section class="panel" aria-label="Live portfolio analytics">
-<div class="title"><h1>Built with <strong>3 parallel Codex agents</strong></h1><a href="build-replay.html" aria-label="Replay the Codex build">Replay<span class="long"> the build</span> ↗︎</a></div>
-<p class="copy">Your visit is part of the demo. <a href="build-replay.html">See how I built</a> a tool to measure engagement.</p>
+<div class="title"><h1>Built with <strong>3 parallel Codex agents</strong></h1><a href="build-replay.html?v=6387995" aria-label="Replay the Codex build">Replay<span class="long"> the build</span> ↗︎</a></div>
+<p class="copy">Your visit is part of the demo. <a href="build-replay.html?v=6387995">See how I built</a> a tool to measure engagement.</p>
 <div class="metrics"><span id="here"></span><div class="counts"><span><b id="time"></b> <small id="state">Live</small></span><span><b id="sections"></b> <small>Sections</small></span><span><b id="actions"></b> <small>Actions</small></span></div></div>
 <div class="bar" aria-label="Last 40 active seconds"></div>
 <div class="tools"><button data-go="projects">Field notes</button><button data-go="simulator">ERP simulator</button><button data-go="demos">Lab</button><button id="toggle" aria-controls="report" aria-expanded="false">Full report ↓</button></div>
@@ -64,12 +64,13 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
 </section>
 <section id="report" aria-label="Your section report" hidden>
 <div class="summary"><b>Section report</b><button id="pause">Pause</button><button id="reset">Reset</button></div>
-<a id="history" href="build-replay.html#report">See 7, 30 and 90 day trends →</a><p>Orange marks your current section. Time pauses while this report is open, the tab is hidden or you’re idle for a minute.</p>
+<a id="history" href="build-replay.html?v=6387995#report">See 7, 30 and 90 day trends →</a><p>Orange marks your current section. Time pauses while this report is open, the tab is hidden or you’re idle for a minute.</p>
 <small class="key"><span>Section</span><span>Time</span><span>Uses</span><span>Others</span></small>
 <div id="rows"></div>
 <label><input id="share" type="checkbox">Share usage counts and my live section</label>
 <p id="privacy"></p>
-<a href="build-replay.html">Inspect the Codex build and tests ↗︎</a>
+<button id="probe" hidden>Test connection without counting a visit</button><p id="result" role="status"></p>
+<a href="build-replay.html?v=6387995">Inspect the Codex build and tests ↗︎</a>
 </section>`;
   const $ = id => ui.getElementById(id);
   const names = {hero:'Introduction',projects:'Field notes',simulator:'ERP simulator',about:'How I work',experience:'Experience',skills:'Systems I implement','ai-agents':'Decisions',education:'Education',contact:'Contact',demos:'Integration Lab',code:'Code examples'};
@@ -145,6 +146,19 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
   const blocked=pref==='test'||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||location.hostname!=='ofermanom-hub.github.io'||!crypto.randomUUID;
   const id=crypto.randomUUID?.(),page=document.getElementById('hero')?'i':'l';
   share.disabled=blocked;
+  $('probe').hidden=pref!=='test'||location.hostname!=='ofermanom-hub.github.io';
+  $('probe').onclick=async()=>{
+    $('probe').disabled=true;
+    $('result').textContent='Checking the collector…';
+    try{
+      // An empty departure removes a nonexistent temporary ID. No page or activity is counted.
+      const response=await fetch(endpoint+'/measure',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+        headers:{'Content-Type':'text/plain'},body:JSON.stringify([crypto.randomUUID(),page,'',[]]),signal:AbortSignal.timeout(10000)});
+      if(!response.ok||!(await response.json()).others)throw Error();
+      $('result').textContent='Connected. No visit recorded.';
+    }catch{$('result').textContent='Connection unavailable. No visit recorded.'}
+    finally{$('probe').disabled=false}
+  };
   share.checked=!blocked&&pref==='yes';
   $('consent').hidden=blocked||!!pref;
   let status='',peers=null,sequence=0,times=new WeakMap(),sent=new Set(),pending=new Set();
