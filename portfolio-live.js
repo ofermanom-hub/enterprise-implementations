@@ -55,8 +55,8 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
 @media(max-width:980px){#consent{font-size:12px;gap:5px}#consent span{flex:1;min-width:150px}#consent button{padding:7px;font-size:12px}}
 </style>
 <section class="panel" aria-label="Live portfolio analytics">
-<div class="title"><h1>Built with <strong>3 parallel Codex agents</strong></h1><a href="build-replay.html?v=6387995" aria-label="Replay the Codex build">Replay<span class="long"> the build</span> ↗︎</a></div>
-<p class="copy">Your visit is part of the demo. <a href="build-replay.html?v=6387995">See how I built</a> a tool to measure engagement.</p>
+<div class="title"><h1>Built with <strong>3 parallel Codex agents</strong></h1><a href="build-replay.html?v=3" aria-label="Replay the Codex build">Replay<span class="long"> the build</span> ↗︎</a></div>
+<p class="copy">Your visit is part of the demo. <a href="build-replay.html?v=3">See how I built</a> a tool to measure engagement.</p>
 <div class="metrics"><span id="here"></span><div class="counts"><span><b id="time"></b> <small id="state">Live</small></span><span><b id="sections"></b> <small>Sections</small></span><span><b id="actions"></b> <small>Actions</small></span></div></div>
 <div class="bar" aria-label="Last 40 active seconds"></div>
 <div class="tools"><button data-go="projects">Field notes</button><button data-go="simulator">ERP simulator</button><button data-go="demos">Lab</button><button id="toggle" aria-controls="report" aria-expanded="false">Full report ↓</button></div>
@@ -64,13 +64,13 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
 </section>
 <section id="report" aria-label="Your section report" hidden>
 <div class="summary"><b>Section report</b><button id="pause">Pause</button><button id="reset">Reset</button></div>
-<a id="history" href="build-replay.html?v=6387995#report">See 7, 30 and 90 day trends →</a><p>Orange marks your current section. Time pauses while this report is open, the tab is hidden or you’re idle for a minute.</p>
+<a id="history" href="build-replay.html?v=3#report">Your tools &amp; site trends →</a><p>Orange marks your current section. Time pauses while this report is open, the tab is hidden or you’re idle for a minute.</p>
 <small class="key"><span>Section</span><span>Time</span><span>Uses</span><span>Others</span></small>
 <div id="rows"></div>
 <label><input id="share" type="checkbox">Share usage counts and my live section</label>
 <p id="privacy"></p>
 <button id="probe" hidden>Test connection without counting a visit</button><p id="result" role="status"></p>
-<a href="build-replay.html?v=6387995">Inspect the Codex build and tests ↗︎</a>
+<a href="build-replay.html?v=3">Inspect the Codex build and tests ↗︎</a>
 </section>`;
   const $ = id => ui.getElementById(id);
   const names = {hero:'Introduction',projects:'Field notes',simulator:'ERP simulator',about:'How I work',experience:'Experience',skills:'Systems I implement','ai-agents':'Decisions',education:'Education',contact:'Contact',demos:'Integration Lab',code:'Code examples'};
@@ -81,8 +81,10 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
   const storageKey = 'osm.portfolio.activity.v1';
   const empty = () => Object.fromEntries(keys.map(k=>[k,{ms:0,uses:0}]));
   const data = empty();
+  let controls=Object.create(null),confirmed=new Set();
   let paused=false, trail=[], last=performance.now(), input=last, hit=false;
-  try {
+  function restore(){
+   try {
     const saved=JSON.parse(sessionStorage.getItem(storageKey));
     if(saved && Date.now()-saved.at<1800000){
       paused=saved.paused===true;
@@ -91,10 +93,17 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
         if(v && Number.isFinite(v.ms) && Number.isSafeInteger(v.uses)) data[k]=v;
       }
       trail=saved.trail.slice(-40);
+      controls=Object.create(null);
+      confirmed=new Set(Array.isArray(saved.confirmed)?saved.confirmed:[]);
+      for(const [key,n] of Object.entries(saved.controls||{})){
+        if(/^(?:[il]c[1-9]\d?|row)$/.test(key)&&Number.isSafeInteger(n)&&n>0)controls[key]=n;
+      }
     }
-  } catch {}
+   } catch {}
+  }
+  restore();
   function save(){
-    try {sessionStorage.setItem(storageKey,JSON.stringify({at:Date.now(),data,paused,trail}))}catch{}
+    try {sessionStorage.setItem(storageKey,JSON.stringify({at:Date.now(),data,paused,trail,controls,confirmed:[...confirmed],sharing:enabled(),preview:pref==="test"}))}catch{}
   }
   const bars=Array.from({length:40},()=>ui.querySelector('.bar').appendChild(document.createElement('i')));
   const rows={};
@@ -196,14 +205,18 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
     if(!enabled()&&!leave)return;
     if(busy&&!leave){again=true;return}
     const area=leave||paused||document.hidden||performance.now()-input>=60000?'':current;
-    const batch=enabled()?[...pending].slice(0,18):[];
+    // Prioritize clicks on navigation. The collector credits exposure on every use.
+    const batch=enabled()?[...pending].sort((a,b)=>Number(b[0]==='+')-Number(a[0]==='+')).slice(0,leave?18:6):[];
     const seq=++sequence;busy=true;
     try{
       const res=await fetch(endpoint+'/measure',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify([id,page,area,batch]),signal:AbortSignal.timeout(7000)});
       if(!res.ok)throw Error();
       const info=await res.json();
       if(seq!==sequence||!enabled())return;
-      for(const tag of batch){pending.delete(tag);sent.add(tag)}
+      for(const tag of batch){pending.delete(tag);sent.add(tag);
+        if(tag[0]==='+'){
+          if(controls[tag.slice(1)])confirmed.add(tag.slice(1));
+          const seen='-'+tag.slice(1);pending.delete(seen);sent.add(seen)}}
       peers=area?info.others:null;
       status=area?'Connected · current counts only.':'Sharing paused.';
       if(pending.size&&area)again=true;
@@ -272,7 +285,7 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
   }
   $('toggle').onclick=()=>toggle(report.hidden);
   $('pause').onclick=()=>{paused=!paused;paint();save();announce()};
-  $('reset').onclick=()=>{Object.assign(data,empty());trail=[];elapsed=0;hit=false;paint();save()};
+  $('reset').onclick=()=>{Object.assign(data,empty());controls=Object.create(null);confirmed.clear();trail=[];elapsed=0;hit=false;paint();save()};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!report.hidden){toggle(false);$('toggle').focus()}});
   function action(k){
     if(paused||!keys.includes(k))return;
@@ -291,7 +304,14 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
     const c=e.target.closest('button,summary,a,input,textarea,select');
     if(!c||c.matches('input,textarea,select')!==(evt==='change'))return;
     const item=c.closest('[data-meter],#rows button');
-    if(item&&!item.disabled){const k=item.dataset.meter||'row';if(k[1]!=='s'){record(k);record(k,true);if(enabled())announce()}}
+    if(item&&!item.disabled&&active()){
+      const k=item.dataset.meter||'row';
+      if(/^(?:[il]c[1-9]\d?|row)$/.test(k)){
+        controls[k]=(controls[k]||0)+1;
+        record(k,true);
+        if(enabled())announce();
+      }
+    }
     action(sectionFor(c)||current);
   },true);
   for(const ev of ['wheel','touchstart','pointerdown','keydown'])document.addEventListener(ev,e=>{
@@ -299,6 +319,17 @@ h1{font-size:clamp(15px,4.3vw,21px)}.long{display:none}
   },{passive:true});
   window.addEventListener('hashchange',()=>{pin=sectionFor(target());scan();paint()});
   window.addEventListener('scroll',()=>{input=performance.now();scan()},{passive:true});
+  ui.addEventListener('click',e=>{if(e.target.closest('a'))save()},true);
+  window.addEventListener('pageshow',e=>{
+    if(!e.persisted)return;
+    restore();
+    try{pref=sessionStorage.getItem(choice)||''}catch{}
+    if((pref==='test')===$('probe').hidden && location.hostname==='ofermanom-hub.github.io'){location.reload();return}
+    share.checked=!blocked&&pref==='yes';
+    $('consent').hidden=blocked||!!pref;
+    if(!enabled())pending.clear();
+    last=input=performance.now();scan();paint();
+  });
   window.addEventListener('pagehide',()=>{save();if(enabled())announce(true)});
   document.addEventListener('visibilitychange',()=>{last=performance.now();if(!document.hidden)input=last;else save();announce()});
   scan();paint();if(enabled()&&active())announce();setInterval(tick,500);

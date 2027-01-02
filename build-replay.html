@@ -13,7 +13,13 @@ button,select,input,.import{font:600 14px Arial;color:inherit;border:1px solid #
 [hidden]{display:none!important}.kicker{margin-top:28px;font:700 12px monospace;text-transform:uppercase;letter-spacing:.09em}#story h1{margin:12px 0}#story #intro{max-width:830px}.console{background:#191d1b;color:#f9f7ee;margin:24px 0 0;padding:25px 30px;border-radius:8px}.console small{color:#ffb88b}.console h2{margin-top:4px}.console #play,#goReport{background:#ff884b;border:none;color:#1e1d19;font-weight:bold}.chart{margin:18px 0 12px}.band{display:grid;grid-template-columns:155px 1fr 66px;align-items:center;font:bold 14px Arial;gap:12px;min-height:37px}.band>span:last-child{font:13px monospace;text-align:right}.rail{position:relative;background:repeating-linear-gradient(to right,#424743 0 1px,transparent 1px 20%);height:100%}.rail .overlap{position:absolute;inset-block:0;background:repeating-linear-gradient(135deg,#505853 0 2px,#303633 2px 6px)}.rail button{position:absolute;top:7px;height:23px;border-radius:3px;padding:0;border:0;color:#141b18;min-width:4px}.rail button:hover,.rail button:focus-visible{outline:2px solid white;outline-offset:2px}.pin{position:absolute;width:10px;height:10px;background:#181b18;transform:rotate(45deg);top:6px;margin-left:-5px}.legend{display:flex;gap:10px 24px;flex-wrap:wrap;color:#e1e5dc;font:13px Arial;border-top:1px solid #474b47;padding-top:14px}
 #steps{display:flex;gap:6px;margin:20px 0 12px;flex-wrap:wrap}#steps button{flex:auto;padding:12px 9px}#steps button[aria-pressed=true]{background:#1b1d1a;color:white}#issue{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;padding:22px 0;border-block:1px solid #bfbeb5}#issue h3{font-size:clamp(23px,2.1vw,31px);letter-spacing:-.045em;margin:5px 0 8px}#issue small{color:#914014}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}.compare div{padding:17px;background:#f9e4d5;border-radius:5px}.compare div+div{background:#d9ebdf}.compare b{display:block;font-size:clamp(22px,2vw,30px);letter-spacing:-.04em;margin:10px 0 4px}.compare div+div small{color:#215e46}.compare span{font-size:14px}#receipts{border:0;margin:4px 0}#raw{background:#202420;color:#f3f3ea;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}#openline{margin:14px 0}#story~section h1{font-size:clamp(40px,5vw,72px)}
 @media(max-width:720px){.console{padding:16px 12px}.band{grid-template-columns:83px 1fr 40px;font-size:12px;gap:6px}.band>span:last-child{font-size:11px}.legend{font-size:12px}#issue{grid-template-columns:1fr;gap:12px}.compare div{padding:10px}#steps button{flex:1 1 42%;font-size:13px}.kicker{font-size:11px}header{gap:4px}header b{font-size:14px}#how{font-size:13px}#story #intro{font-size:16px}.console h2{font-size:23px}.compare{gap:5px}}
-.rail button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}.band:last-child .pin{transform:none;background:transparent;top:1px;font-size:19px;line-height:20px}.band:last-child .pin:before{content:"↶"}#advice{margin:12px 0 32px}#advice p{margin:7px 0}#period{background:#e1eee5}#rows td small{letter-spacing:0}button:disabled{opacity:.55}#context{max-width:900px}</style>
+.rail button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}.band:last-child .pin{transform:none;background:transparent;top:1px;font-size:19px;line-height:20px}.band:last-child .pin:before{content:"↶"}#advice{margin:12px 0 32px}#advice p{margin:7px 0}#period{background:#e1eee5}#rows td small{letter-spacing:0}button:disabled{opacity:.55}#context{max-width:900px}#visit{margin:24px 0 32px;background:#1b1d1a;color:#faf8f1;padding:clamp(16px,3vw,32px);border-radius:8px}
+#visit small,#visit a{color:#ffb286}#visit h2{margin:6px 0 14px}
+#visit p{font-size:14px;color:#d5d9cf;margin-top:8px}
+#visit .entry{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #52564d;font-variant-numeric:tabular-nums}
+.entry span{overflow-wrap:anywhere}.entry b{white-space:nowrap;color:#a9e9c8;font-size:14px}
+#visit h3{margin:18px 0 10px;font-size:18px}
+</style>
 <header><b>Ofer Sadeh Man</b><small>Product analytics &nbsp; / &nbsp; Portfolio review</small><button id="how">Open report →</button></header><section id="story">
 <div class="kicker">Portfolio analytics &nbsp; / &nbsp; Development journal</div>
 <h1>Did anyone see it<span>?</span></h1>
@@ -30,8 +36,13 @@ button,select,input,.import{font:600 14px Arial;color:inherit;border:1px solid #
 <div class="flex" id="openline"><h2>What should change on the site?</h2><button id="goReport">Open the report →</button></div>
 </section>
 <section id="product" hidden>
-<h1>What earns its place<span>?</span></h1>
-<p id="intro">I wanted to know which parts of my portfolio people use, which they scroll past and which they never see. I used Codex to build this report to decide what to keep, move or cut before my next redesign.</p>
+<section id="visit" aria-label="Your visit">
+<small>Private · This tab only</small><h2>Your visit</h2>
+<div id="personal"></div><p id="sharing"></p>
+<p><a href="./">Explore the portfolio</a> · <a href="lab.html">Try a Lab tool</a></p>
+</section>
+<h2>All visitors · Site trends</h2>
+<p id="intro">I use these opt-in counts to decide what to keep, move or cut. Each item needs at least five qualifying views. Small groups stay hidden.</p>
 <div class="tools"><select id="period" aria-label="Reporting period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select><button id="refresh">Refresh</button><span></span><button id="save" disabled>Export brief ↓</button></div>
 <div id="err" role=alert></div><p id="context"></p><div id="cards" class="strip"></div>
 <h3>What to try next</h3><div id="advice"></div><div class="flex"><h2>Element breakdown</h2><span id="total" class=mono></span></div>
@@ -98,7 +109,36 @@ function render(){
  $('list').hidden=filtered.length<=10;$('list').textContent=limit===10?'Show all '+filtered.length:'Show fewer';
  brief=['Portfolio product review',$('context').textContent,...cards.map(c=>c.join(' · ')),'',...ideas,'','Page | Area | Element | Seen | Uses or five seconds in view | Rate | Change | Next step',...all.map(({k,n,u,r,next,delta})=>[page(k),area(k),label(k),fmt(n),fmt(u),r==null?'—':pct(r),diff(delta),next].join(' | ')),'','Page loads are not unique people. Outbound clicks show intent only.'].join('\n');
 }
+function showVisit(){
+ const list=$('personal');list.replaceChildren();
+ let v;
+ try{v=JSON.parse(sessionStorage.getItem('osm.portfolio.activity.v1'))}catch{}
+ const recent=v&&Number.isFinite(v.at)&&Date.now()-v.at<1800000;
+ const sections=Object.keys(names).filter(k=>recent&&v.data?.[k]&&Number.isFinite(v.data[k].ms)&&Number.isSafeInteger(v.data[k].uses)&&(v.data[k].ms>0||v.data[k].uses>0)).sort((a,b)=>v.data[b].ms-v.data[a].ms);
+ function entry(name,value){
+   const line=document.createElement('div');line.className='entry';
+   const title=document.createElement('span'),amount=document.createElement('b');
+   title.textContent=name;amount.textContent=value;line.append(title,amount);list.append(line);
+ }
+ $('sharing').textContent='';
+ if(!sections.length){
+   list.textContent='Explore a section or try a tool, then open Full report in this tab. Activity expires after 30 minutes away.';
+   return;
+ }
+ for(const k of sections){
+   const {ms,uses}=v.data[k],sec=Math.floor(ms/1000);
+   entry(k==='demos'?'Integration Lab':names[k],(sec?Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'):ms?'<1s':'0:00')+' · '+uses+(uses===1?' action':' actions'));
+ }
+ const used=Object.keys(catalog).filter(k=>Number.isSafeInteger(v.controls?.[k])&&v.controls[k]>0);
+ if(used.length){
+   const heading=document.createElement('h3');heading.textContent='Tools and controls used';list.append(heading);
+   for(const k of used)entry(area(k).replace(/^demo /,'').replace(/^json$/,'JSON')+' · '+label(k),'× '+v.controls[k]+(Array.isArray(v.confirmed)&&v.confirmed.includes(k)?' ✓':''));
+ }
+ $('sharing').textContent=(v.paused?'Paused. ':'')+(v.preview?'Preview mode. Sharing is off.':v.sharing?'Sharing is on. Public totals count each control once per page load.':'Sharing is off. Your activity stays in this tab.')+(used.length&&v.sharing?' ✓ means the server confirmed at least one use of that control.':'')+' This breakdown is excluded from the download.';
+}
+window.addEventListener('pageshow',showVisit);
 async function loadReport(){
+ showVisit();
  const num=++requestNo,days=+$('period').value;
  $('refresh').disabled=true;
  $('err').textContent='';
